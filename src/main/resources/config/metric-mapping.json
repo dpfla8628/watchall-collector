@@ -1,0 +1,14 @@
+[
+  {
+    "rscId": "TOTAL_USERATE",
+    "metricName": "cpu.usage_perc"
+  },
+  {
+    "rscId": "DISK_USERATE",
+    "metricName": "disk.used_percent"
+  },
+  {
+    "rscId": "USERATE",
+    "metricName": "mem.used_percent"
+  }
+]

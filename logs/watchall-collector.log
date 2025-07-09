@@ -1,0 +1,1500 @@
+2025-07-09 09:51:55 [restartedMain] INFO  c.e.a.w.WatchallCollectorApplication - Starting WatchallCollectorApplication using Java 17.0.11 with PID 13329 (/Users/yerimlee/Desktop/watchall-collector/target/classes started by yerimlee in /Users/yerimlee/Desktop/watchall-collector)
+2025-07-09 09:51:55 [restartedMain] INFO  c.e.a.w.WatchallCollectorApplication - No active profile set, falling back to 1 default profile: "default"
+2025-07-09 09:51:55 [restartedMain] INFO  o.s.b.d.e.DevToolsPropertyDefaultsPostProcessor - Devtools property defaults active! Set 'spring.devtools.add-properties' to 'false' to disable
+2025-07-09 09:51:55 [restartedMain] INFO  o.s.b.d.e.DevToolsPropertyDefaultsPostProcessor - For additional web related logging consider setting the 'logging.level.web' property to 'DEBUG'
+2025-07-09 09:51:56 [restartedMain] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat initialized with port 8282 (http)
+2025-07-09 09:51:56 [restartedMain] INFO  o.a.catalina.core.StandardService - Starting service [Tomcat]
+2025-07-09 09:51:56 [restartedMain] INFO  o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/10.1.42]
+2025-07-09 09:51:56 [restartedMain] INFO  o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
+2025-07-09 09:51:56 [restartedMain] INFO  o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 821 ms
+2025-07-09 09:51:56 [restartedMain] INFO  c.e.a.w.config.MetricsConfig - [MetricsConfig] metric-mapping.json 로드 완료: 3 entries
+2025-07-09 09:51:56 [restartedMain] WARN  o.s.b.d.a.OptionalLiveReloadServer - Unable to start LiveReload server
+2025-07-09 09:51:56 [restartedMain] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat started on port 8282 (http) with context path '/'
+2025-07-09 09:51:56 [restartedMain] INFO  c.e.a.w.WatchallCollectorApplication - Started WatchallCollectorApplication in 1.684 seconds (process running for 2.452)
+2025-07-09 09:51:56 [scheduling-1] INFO  c.e.a.w.s.WatchallCollectorService - === 수집 시작 ===
+2025-07-09 09:51:56 [scheduling-1] INFO  c.e.a.w.api.WatchallApiClient - [TEST MODE] 스킵: 토큰 발급
+2025-07-09 09:52:27 [scheduling-1] INFO  c.e.a.w.api.WatchallApiClient - [TEST MODE] 예시 PerformanceResponse 반환
+2025-07-09 09:52:34 [scheduling-1] INFO  o.a.k.c.producer.ProducerConfig - ProducerConfig values: 
+	acks = -1
+	auto.include.jmx.reporter = true
+	batch.size = 16384
+	bootstrap.servers = [192.168.101.162:9092]
+	buffer.memory = 33554432
+	client.dns.lookup = use_all_dns_ips
+	client.id = watchall-collector-producer-1
+	compression.gzip.level = -1
+	compression.lz4.level = 9
+	compression.type = none
+	compression.zstd.level = 3
+	connections.max.idle.ms = 540000
+	delivery.timeout.ms = 120000
+	enable.idempotence = true
+	enable.metrics.push = true
+	interceptor.classes = []
+	key.serializer = class org.apache.kafka.common.serialization.StringSerializer
+	linger.ms = 5
+	max.block.ms = 60000
+	max.in.flight.requests.per.connection = 5
+	max.request.size = 1048576
+	metadata.max.age.ms = 300000
+	metadata.max.idle.ms = 300000
+	metadata.recovery.strategy = none
+	metric.reporters = []
+	metrics.num.samples = 2
+	metrics.recording.level = INFO
+	metrics.sample.window.ms = 30000
+	partitioner.adaptive.partitioning.enable = true
+	partitioner.availability.timeout.ms = 0
+	partitioner.class = null
+	partitioner.ignore.keys = false
+	receive.buffer.bytes = 32768
+	reconnect.backoff.max.ms = 1000
+	reconnect.backoff.ms = 50
+	request.timeout.ms = 30000
+	retries = 3
+	retry.backoff.max.ms = 1000
+	retry.backoff.ms = 100
+	sasl.client.callback.handler.class = null
+	sasl.jaas.config = null
+	sasl.kerberos.kinit.cmd = /usr/bin/kinit
+	sasl.kerberos.min.time.before.relogin = 60000
+	sasl.kerberos.service.name = null
+	sasl.kerberos.ticket.renew.jitter = 0.05
+	sasl.kerberos.ticket.renew.window.factor = 0.8
+	sasl.login.callback.handler.class = null
+	sasl.login.class = null
+	sasl.login.connect.timeout.ms = null
+	sasl.login.read.timeout.ms = null
+	sasl.login.refresh.buffer.seconds = 300
+	sasl.login.refresh.min.period.seconds = 60
+	sasl.login.refresh.window.factor = 0.8
+	sasl.login.refresh.window.jitter = 0.05
+	sasl.login.retry.backoff.max.ms = 10000
+	sasl.login.retry.backoff.ms = 100
+	sasl.mechanism = GSSAPI
+	sasl.oauthbearer.clock.skew.seconds = 30
+	sasl.oauthbearer.expected.audience = null
+	sasl.oauthbearer.expected.issuer = null
+	sasl.oauthbearer.jwks.endpoint.refresh.ms = 3600000
+	sasl.oauthbearer.jwks.endpoint.retry.backoff.max.ms = 10000
+	sasl.oauthbearer.jwks.endpoint.retry.backoff.ms = 100
+	sasl.oauthbearer.jwks.endpoint.url = null
+	sasl.oauthbearer.scope.claim.name = scope
+	sasl.oauthbearer.sub.claim.name = sub
+	sasl.oauthbearer.token.endpoint.url = null
+	security.protocol = PLAINTEXT
+	security.providers = null
+	send.buffer.bytes = 131072
+	socket.connection.setup.timeout.max.ms = 30000
+	socket.connection.setup.timeout.ms = 10000
+	ssl.cipher.suites = null
+	ssl.enabled.protocols = [TLSv1.2, TLSv1.3]
+	ssl.endpoint.identification.algorithm = https
+	ssl.engine.factory.class = null
+	ssl.key.password = null
+	ssl.keymanager.algorithm = SunX509
+	ssl.keystore.certificate.chain = null
+	ssl.keystore.key = null
+	ssl.keystore.location = null
+	ssl.keystore.password = null
+	ssl.keystore.type = JKS
+	ssl.protocol = TLSv1.3
+	ssl.provider = null
+	ssl.secure.random.implementation = null
+	ssl.trustmanager.algorithm = PKIX
+	ssl.truststore.certificates = null
+	ssl.truststore.location = null
+	ssl.truststore.password = null
+	ssl.truststore.type = JKS
+	transaction.timeout.ms = 60000
+	transactional.id = null
+	value.serializer = class org.apache.kafka.common.serialization.StringSerializer
+
+2025-07-09 09:52:34 [scheduling-1] INFO  o.a.k.c.t.i.KafkaMetricsCollector - initializing Kafka metrics collector
+2025-07-09 09:52:34 [scheduling-1] INFO  o.a.k.clients.producer.KafkaProducer - [Producer clientId=watchall-collector-producer-1] Instantiated an idempotent producer.
+2025-07-09 09:52:34 [scheduling-1] INFO  o.a.kafka.common.utils.AppInfoParser - Kafka version: 3.8.1
+2025-07-09 09:52:34 [scheduling-1] INFO  o.a.kafka.common.utils.AppInfoParser - Kafka commitId: 70d6ff42debf7e17
+2025-07-09 09:52:34 [scheduling-1] INFO  o.a.kafka.common.utils.AppInfoParser - Kafka startTimeMs: 1752022354279
+2025-07-09 09:52:34 [kafka-producer-network-thread | watchall-collector-producer-1] INFO  org.apache.kafka.clients.Metadata - [Producer clientId=watchall-collector-producer-1] Cluster ID: NbgetnRxRnGlfQ4Kp-lljw
+2025-07-09 09:52:34 [kafka-producer-network-thread | watchall-collector-producer-1] INFO  o.a.k.c.p.i.TransactionManager - [Producer clientId=watchall-collector-producer-1] ProducerId set to 2002 with epoch 0
+2025-07-09 09:52:34 [scheduling-1] INFO  c.e.a.w.s.WatchallCollectorService - === 수집 완료 ===
+2025-07-09 09:52:34 [scheduling-1] INFO  c.e.a.w.scheduler.WatchallScheduler - [Scheduler] Starting data collection cycle
+2025-07-09 09:52:34 [scheduling-1] INFO  c.e.a.w.s.WatchallCollectorService - === 수집 시작 ===
+2025-07-09 09:52:34 [scheduling-1] INFO  c.e.a.w.api.WatchallApiClient - [TEST MODE] 스킵: 토큰 발급
+2025-07-09 09:57:38 [File Watcher] INFO  o.s.b.d.a.LocalDevToolsAutoConfiguration$RestartingClassPathChangeChangedEventListener - Restarting due to 23 class path changes (0 additions, 20 deletions, 3 modifications)
+2025-07-09 09:57:38 [Thread-1] INFO  o.s.b.w.e.tomcat.GracefulShutdown - Commencing graceful shutdown. Waiting for active requests to complete
+2025-07-09 09:57:38 [tomcat-shutdown] INFO  o.s.b.w.e.tomcat.GracefulShutdown - Graceful shutdown complete
+2025-07-09 09:58:08 [Thread-1] INFO  o.s.c.s.DefaultLifecycleProcessor - Shutdown phase 1073741823 ends with 1 bean still running after timeout of 30000ms: [taskScheduler]
+2025-07-09 09:58:08 [Thread-1] INFO  o.a.k.clients.producer.KafkaProducer - [Producer clientId=watchall-collector-producer-1] Closing the Kafka producer with timeoutMillis = 30000 ms.
+2025-07-09 09:58:08 [Thread-1] INFO  o.a.kafka.common.metrics.Metrics - Metrics scheduler closed
+2025-07-09 09:58:08 [Thread-1] INFO  o.a.kafka.common.metrics.Metrics - Closing reporter org.apache.kafka.common.metrics.JmxReporter
+2025-07-09 09:58:08 [Thread-1] INFO  o.a.kafka.common.metrics.Metrics - Closing reporter org.apache.kafka.common.telemetry.internals.ClientTelemetryReporter
+2025-07-09 09:58:08 [Thread-1] INFO  o.a.kafka.common.metrics.Metrics - Metrics reporters closed
+2025-07-09 09:58:08 [Thread-1] INFO  o.a.kafka.common.utils.AppInfoParser - App info kafka.producer for watchall-collector-producer-1 unregistered
+2025-07-09 09:58:08 [restartedMain] INFO  c.e.a.w.WatchallCollectorApplication - Starting WatchallCollectorApplication using Java 17.0.11 with PID 13329 (/Users/yerimlee/Desktop/watchall-collector/target/classes started by yerimlee in /Users/yerimlee/Desktop/watchall-collector)
+2025-07-09 09:58:08 [restartedMain] INFO  c.e.a.w.WatchallCollectorApplication - No active profile set, falling back to 1 default profile: "default"
+2025-07-09 09:58:08 [restartedMain] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat initialized with port 8282 (http)
+2025-07-09 09:58:08 [restartedMain] INFO  o.a.catalina.core.StandardService - Starting service [Tomcat]
+2025-07-09 09:58:08 [restartedMain] INFO  o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/10.1.42]
+2025-07-09 09:58:08 [restartedMain] INFO  o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
+2025-07-09 09:58:08 [restartedMain] INFO  o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 157 ms
+2025-07-09 09:58:08 [restartedMain] INFO  c.e.a.w.config.MetricsConfig - [MetricsConfig] metric-mapping.json 로드 완료: 3 entries
+2025-07-09 09:58:08 [restartedMain] WARN  o.s.b.d.a.OptionalLiveReloadServer - Unable to start LiveReload server
+2025-07-09 09:58:08 [restartedMain] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat started on port 8282 (http) with context path '/'
+2025-07-09 09:58:08 [scheduling-1] INFO  c.e.a.w.scheduler.WatchallScheduler - [Scheduler] Starting data collection cycle
+2025-07-09 09:58:08 [scheduling-1] INFO  c.e.a.w.s.WatchallCollectorService - === 수집 시작 ===
+2025-07-09 09:58:08 [scheduling-1] INFO  c.e.a.w.api.WatchallApiClient - [TEST MODE] 스킵: 토큰 발급
+2025-07-09 09:58:08 [restartedMain] INFO  c.e.a.w.WatchallCollectorApplication - Started WatchallCollectorApplication in 0.287 seconds (process running for 374.715)
+2025-07-09 09:58:08 [restartedMain] INFO  o.s.b.d.a.ConditionEvaluationDeltaLoggingListener - Condition evaluation unchanged
+2025-07-09 09:58:09 [scheduling-1] INFO  c.e.a.w.api.WatchallApiClient - [TEST MODE] 예시 PerformanceResponse 반환
+2025-07-09 09:58:09 [scheduling-1] INFO  o.a.k.c.producer.ProducerConfig - ProducerConfig values: 
+	acks = -1
+	auto.include.jmx.reporter = true
+	batch.size = 16384
+	bootstrap.servers = [192.168.101.162:9092]
+	buffer.memory = 33554432
+	client.dns.lookup = use_all_dns_ips
+	client.id = watchall-collector-producer-1
+	compression.gzip.level = -1
+	compression.lz4.level = 9
+	compression.type = none
+	compression.zstd.level = 3
+	connections.max.idle.ms = 540000
+	delivery.timeout.ms = 120000
+	enable.idempotence = true
+	enable.metrics.push = true
+	interceptor.classes = []
+	key.serializer = class org.apache.kafka.common.serialization.StringSerializer
+	linger.ms = 5
+	max.block.ms = 60000
+	max.in.flight.requests.per.connection = 5
+	max.request.size = 1048576
+	metadata.max.age.ms = 300000
+	metadata.max.idle.ms = 300000
+	metadata.recovery.strategy = none
+	metric.reporters = []
+	metrics.num.samples = 2
+	metrics.recording.level = INFO
+	metrics.sample.window.ms = 30000
+	partitioner.adaptive.partitioning.enable = true
+	partitioner.availability.timeout.ms = 0
+	partitioner.class = null
+	partitioner.ignore.keys = false
+	receive.buffer.bytes = 32768
+	reconnect.backoff.max.ms = 1000
+	reconnect.backoff.ms = 50
+	request.timeout.ms = 30000
+	retries = 3
+	retry.backoff.max.ms = 1000
+	retry.backoff.ms = 100
+	sasl.client.callback.handler.class = null
+	sasl.jaas.config = null
+	sasl.kerberos.kinit.cmd = /usr/bin/kinit
+	sasl.kerberos.min.time.before.relogin = 60000
+	sasl.kerberos.service.name = null
+	sasl.kerberos.ticket.renew.jitter = 0.05
+	sasl.kerberos.ticket.renew.window.factor = 0.8
+	sasl.login.callback.handler.class = null
+	sasl.login.class = null
+	sasl.login.connect.timeout.ms = null
+	sasl.login.read.timeout.ms = null
+	sasl.login.refresh.buffer.seconds = 300
+	sasl.login.refresh.min.period.seconds = 60
+	sasl.login.refresh.window.factor = 0.8
+	sasl.login.refresh.window.jitter = 0.05
+	sasl.login.retry.backoff.max.ms = 10000
+	sasl.login.retry.backoff.ms = 100
+	sasl.mechanism = GSSAPI
+	sasl.oauthbearer.clock.skew.seconds = 30
+	sasl.oauthbearer.expected.audience = null
+	sasl.oauthbearer.expected.issuer = null
+	sasl.oauthbearer.jwks.endpoint.refresh.ms = 3600000
+	sasl.oauthbearer.jwks.endpoint.retry.backoff.max.ms = 10000
+	sasl.oauthbearer.jwks.endpoint.retry.backoff.ms = 100
+	sasl.oauthbearer.jwks.endpoint.url = null
+	sasl.oauthbearer.scope.claim.name = scope
+	sasl.oauthbearer.sub.claim.name = sub
+	sasl.oauthbearer.token.endpoint.url = null
+	security.protocol = PLAINTEXT
+	security.providers = null
+	send.buffer.bytes = 131072
+	socket.connection.setup.timeout.max.ms = 30000
+	socket.connection.setup.timeout.ms = 10000
+	ssl.cipher.suites = null
+	ssl.enabled.protocols = [TLSv1.2, TLSv1.3]
+	ssl.endpoint.identification.algorithm = https
+	ssl.engine.factory.class = null
+	ssl.key.password = null
+	ssl.keymanager.algorithm = SunX509
+	ssl.keystore.certificate.chain = null
+	ssl.keystore.key = null
+	ssl.keystore.location = null
+	ssl.keystore.password = null
+	ssl.keystore.type = JKS
+	ssl.protocol = TLSv1.3
+	ssl.provider = null
+	ssl.secure.random.implementation = null
+	ssl.trustmanager.algorithm = PKIX
+	ssl.truststore.certificates = null
+	ssl.truststore.location = null
+	ssl.truststore.password = null
+	ssl.truststore.type = JKS
+	transaction.timeout.ms = 60000
+	transactional.id = null
+	value.serializer = class org.apache.kafka.common.serialization.StringSerializer
+
+2025-07-09 09:58:09 [scheduling-1] INFO  o.a.k.c.t.i.KafkaMetricsCollector - initializing Kafka metrics collector
+2025-07-09 09:58:09 [scheduling-1] INFO  o.a.k.clients.producer.KafkaProducer - [Producer clientId=watchall-collector-producer-1] Instantiated an idempotent producer.
+2025-07-09 09:58:09 [scheduling-1] INFO  o.a.kafka.common.utils.AppInfoParser - Kafka version: 3.8.1
+2025-07-09 09:58:09 [scheduling-1] INFO  o.a.kafka.common.utils.AppInfoParser - Kafka commitId: 70d6ff42debf7e17
+2025-07-09 09:58:09 [scheduling-1] INFO  o.a.kafka.common.utils.AppInfoParser - Kafka startTimeMs: 1752022689011
+2025-07-09 09:58:09 [kafka-producer-network-thread | watchall-collector-producer-1] INFO  org.apache.kafka.clients.Metadata - [Producer clientId=watchall-collector-producer-1] Cluster ID: NbgetnRxRnGlfQ4Kp-lljw
+2025-07-09 09:58:09 [kafka-producer-network-thread | watchall-collector-producer-1] INFO  o.a.k.c.p.i.TransactionManager - [Producer clientId=watchall-collector-producer-1] ProducerId set to 2004 with epoch 0
+2025-07-09 09:58:09 [scheduling-1] INFO  c.e.a.w.s.WatchallCollectorService - === 수집 완료 ===
+2025-07-09 09:58:09 [scheduling-1] INFO  c.e.a.w.scheduler.WatchallScheduler - [Scheduler] Data collection cycle completed
+2025-07-09 09:58:10 [File Watcher] INFO  o.s.b.d.a.LocalDevToolsAutoConfiguration$RestartingClassPathChangeChangedEventListener - Restarting due to 20 class path changes (20 additions, 0 deletions, 0 modifications)
+2025-07-09 09:58:10 [Thread-5] INFO  o.s.b.w.e.tomcat.GracefulShutdown - Commencing graceful shutdown. Waiting for active requests to complete
+2025-07-09 09:58:10 [tomcat-shutdown] INFO  o.s.b.w.e.tomcat.GracefulShutdown - Graceful shutdown complete
+2025-07-09 09:58:10 [Thread-5] INFO  o.a.k.clients.producer.KafkaProducer - [Producer clientId=watchall-collector-producer-1] Closing the Kafka producer with timeoutMillis = 30000 ms.
+2025-07-09 09:58:10 [Thread-5] INFO  o.a.kafka.common.metrics.Metrics - Metrics scheduler closed
+2025-07-09 09:58:10 [Thread-5] INFO  o.a.kafka.common.metrics.Metrics - Closing reporter org.apache.kafka.common.metrics.JmxReporter
+2025-07-09 09:58:10 [Thread-5] INFO  o.a.kafka.common.metrics.Metrics - Closing reporter org.apache.kafka.common.telemetry.internals.ClientTelemetryReporter
+2025-07-09 09:58:10 [Thread-5] INFO  o.a.kafka.common.metrics.Metrics - Metrics reporters closed
+2025-07-09 09:58:10 [Thread-5] INFO  o.a.kafka.common.utils.AppInfoParser - App info kafka.producer for watchall-collector-producer-1 unregistered
+2025-07-09 09:58:10 [restartedMain] INFO  c.e.a.w.WatchallCollectorApplication - Starting WatchallCollectorApplication using Java 17.0.11 with PID 13329 (/Users/yerimlee/Desktop/watchall-collector/target/classes started by yerimlee in /Users/yerimlee/Desktop/watchall-collector)
+2025-07-09 09:58:10 [restartedMain] INFO  c.e.a.w.WatchallCollectorApplication - No active profile set, falling back to 1 default profile: "default"
+2025-07-09 09:58:10 [restartedMain] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat initialized with port 8282 (http)
+2025-07-09 09:58:10 [restartedMain] INFO  o.a.catalina.core.StandardService - Starting service [Tomcat]
+2025-07-09 09:58:10 [restartedMain] INFO  o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/10.1.42]
+2025-07-09 09:58:10 [restartedMain] INFO  o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
+2025-07-09 09:58:10 [restartedMain] INFO  o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 111 ms
+2025-07-09 09:58:10 [restartedMain] INFO  c.e.a.w.config.MetricsConfig - [MetricsConfig] metric-mapping.json 로드 완료: 3 entries
+2025-07-09 09:58:10 [restartedMain] WARN  o.s.b.d.a.OptionalLiveReloadServer - Unable to start LiveReload server
+2025-07-09 09:58:10 [restartedMain] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat started on port 8282 (http) with context path '/'
+2025-07-09 09:58:10 [scheduling-1] INFO  c.e.a.w.scheduler.WatchallScheduler - [Scheduler] Starting data collection cycle
+2025-07-09 09:58:10 [scheduling-1] INFO  c.e.a.w.s.WatchallCollectorService - === 수집 시작 ===
+2025-07-09 09:58:10 [scheduling-1] INFO  c.e.a.w.api.WatchallApiClient - [TEST MODE] 스킵: 토큰 발급
+2025-07-09 09:58:10 [restartedMain] INFO  c.e.a.w.WatchallCollectorApplication - Started WatchallCollectorApplication in 0.189 seconds (process running for 376.362)
+2025-07-09 09:58:10 [restartedMain] INFO  o.s.b.d.a.ConditionEvaluationDeltaLoggingListener - Condition evaluation unchanged
+2025-07-09 09:58:10 [scheduling-1] INFO  c.e.a.w.api.WatchallApiClient - [TEST MODE] 예시 PerformanceResponse 반환
+2025-07-09 09:58:10 [scheduling-1] INFO  o.a.k.c.producer.ProducerConfig - ProducerConfig values: 
+	acks = -1
+	auto.include.jmx.reporter = true
+	batch.size = 16384
+	bootstrap.servers = [192.168.101.162:9092]
+	buffer.memory = 33554432
+	client.dns.lookup = use_all_dns_ips
+	client.id = watchall-collector-producer-1
+	compression.gzip.level = -1
+	compression.lz4.level = 9
+	compression.type = none
+	compression.zstd.level = 3
+	connections.max.idle.ms = 540000
+	delivery.timeout.ms = 120000
+	enable.idempotence = true
+	enable.metrics.push = true
+	interceptor.classes = []
+	key.serializer = class org.apache.kafka.common.serialization.StringSerializer
+	linger.ms = 5
+	max.block.ms = 60000
+	max.in.flight.requests.per.connection = 5
+	max.request.size = 1048576
+	metadata.max.age.ms = 300000
+	metadata.max.idle.ms = 300000
+	metadata.recovery.strategy = none
+	metric.reporters = []
+	metrics.num.samples = 2
+	metrics.recording.level = INFO
+	metrics.sample.window.ms = 30000
+	partitioner.adaptive.partitioning.enable = true
+	partitioner.availability.timeout.ms = 0
+	partitioner.class = null
+	partitioner.ignore.keys = false
+	receive.buffer.bytes = 32768
+	reconnect.backoff.max.ms = 1000
+	reconnect.backoff.ms = 50
+	request.timeout.ms = 30000
+	retries = 3
+	retry.backoff.max.ms = 1000
+	retry.backoff.ms = 100
+	sasl.client.callback.handler.class = null
+	sasl.jaas.config = null
+	sasl.kerberos.kinit.cmd = /usr/bin/kinit
+	sasl.kerberos.min.time.before.relogin = 60000
+	sasl.kerberos.service.name = null
+	sasl.kerberos.ticket.renew.jitter = 0.05
+	sasl.kerberos.ticket.renew.window.factor = 0.8
+	sasl.login.callback.handler.class = null
+	sasl.login.class = null
+	sasl.login.connect.timeout.ms = null
+	sasl.login.read.timeout.ms = null
+	sasl.login.refresh.buffer.seconds = 300
+	sasl.login.refresh.min.period.seconds = 60
+	sasl.login.refresh.window.factor = 0.8
+	sasl.login.refresh.window.jitter = 0.05
+	sasl.login.retry.backoff.max.ms = 10000
+	sasl.login.retry.backoff.ms = 100
+	sasl.mechanism = GSSAPI
+	sasl.oauthbearer.clock.skew.seconds = 30
+	sasl.oauthbearer.expected.audience = null
+	sasl.oauthbearer.expected.issuer = null
+	sasl.oauthbearer.jwks.endpoint.refresh.ms = 3600000
+	sasl.oauthbearer.jwks.endpoint.retry.backoff.max.ms = 10000
+	sasl.oauthbearer.jwks.endpoint.retry.backoff.ms = 100
+	sasl.oauthbearer.jwks.endpoint.url = null
+	sasl.oauthbearer.scope.claim.name = scope
+	sasl.oauthbearer.sub.claim.name = sub
+	sasl.oauthbearer.token.endpoint.url = null
+	security.protocol = PLAINTEXT
+	security.providers = null
+	send.buffer.bytes = 131072
+	socket.connection.setup.timeout.max.ms = 30000
+	socket.connection.setup.timeout.ms = 10000
+	ssl.cipher.suites = null
+	ssl.enabled.protocols = [TLSv1.2, TLSv1.3]
+	ssl.endpoint.identification.algorithm = https
+	ssl.engine.factory.class = null
+	ssl.key.password = null
+	ssl.keymanager.algorithm = SunX509
+	ssl.keystore.certificate.chain = null
+	ssl.keystore.key = null
+	ssl.keystore.location = null
+	ssl.keystore.password = null
+	ssl.keystore.type = JKS
+	ssl.protocol = TLSv1.3
+	ssl.provider = null
+	ssl.secure.random.implementation = null
+	ssl.trustmanager.algorithm = PKIX
+	ssl.truststore.certificates = null
+	ssl.truststore.location = null
+	ssl.truststore.password = null
+	ssl.truststore.type = JKS
+	transaction.timeout.ms = 60000
+	transactional.id = null
+	value.serializer = class org.apache.kafka.common.serialization.StringSerializer
+
+2025-07-09 09:58:10 [scheduling-1] INFO  o.a.k.c.t.i.KafkaMetricsCollector - initializing Kafka metrics collector
+2025-07-09 09:58:10 [scheduling-1] INFO  o.a.k.clients.producer.KafkaProducer - [Producer clientId=watchall-collector-producer-1] Instantiated an idempotent producer.
+2025-07-09 09:58:10 [scheduling-1] INFO  o.a.kafka.common.utils.AppInfoParser - Kafka version: 3.8.1
+2025-07-09 09:58:10 [scheduling-1] INFO  o.a.kafka.common.utils.AppInfoParser - Kafka commitId: 70d6ff42debf7e17
+2025-07-09 09:58:10 [scheduling-1] INFO  o.a.kafka.common.utils.AppInfoParser - Kafka startTimeMs: 1752022690629
+2025-07-09 09:58:10 [kafka-producer-network-thread | watchall-collector-producer-1] INFO  org.apache.kafka.clients.Metadata - [Producer clientId=watchall-collector-producer-1] Cluster ID: NbgetnRxRnGlfQ4Kp-lljw
+2025-07-09 09:58:10 [kafka-producer-network-thread | watchall-collector-producer-1] INFO  o.a.k.c.p.i.TransactionManager - [Producer clientId=watchall-collector-producer-1] ProducerId set to 2005 with epoch 0
+2025-07-09 09:58:10 [scheduling-1] INFO  c.e.a.w.s.WatchallCollectorService - === 수집 완료 ===
+2025-07-09 09:58:10 [scheduling-1] INFO  c.e.a.w.scheduler.WatchallScheduler - [Scheduler] Data collection cycle completed
+2025-07-09 09:58:20 [restartedMain] INFO  c.e.a.w.WatchallCollectorApplication - Starting WatchallCollectorApplication using Java 17.0.11 with PID 37617 (/Users/yerimlee/Desktop/watchall-collector/target/classes started by yerimlee in /Users/yerimlee/Desktop/watchall-collector)
+2025-07-09 09:58:20 [restartedMain] INFO  c.e.a.w.WatchallCollectorApplication - No active profile set, falling back to 1 default profile: "default"
+2025-07-09 09:58:21 [restartedMain] INFO  o.s.b.d.e.DevToolsPropertyDefaultsPostProcessor - Devtools property defaults active! Set 'spring.devtools.add-properties' to 'false' to disable
+2025-07-09 09:58:21 [restartedMain] INFO  o.s.b.d.e.DevToolsPropertyDefaultsPostProcessor - For additional web related logging consider setting the 'logging.level.web' property to 'DEBUG'
+2025-07-09 09:58:21 [restartedMain] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat initialized with port 8282 (http)
+2025-07-09 09:58:21 [restartedMain] INFO  o.a.catalina.core.StandardService - Starting service [Tomcat]
+2025-07-09 09:58:21 [restartedMain] INFO  o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/10.1.42]
+2025-07-09 09:58:21 [restartedMain] INFO  o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
+2025-07-09 09:58:21 [restartedMain] INFO  o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 770 ms
+2025-07-09 09:58:21 [restartedMain] INFO  c.e.a.w.config.MetricsConfig - [MetricsConfig] metric-mapping.json 로드 완료: 3 entries
+2025-07-09 09:58:22 [restartedMain] WARN  o.s.b.d.a.OptionalLiveReloadServer - Unable to start LiveReload server
+2025-07-09 09:58:22 [restartedMain] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat started on port 8282 (http) with context path '/'
+2025-07-09 09:58:22 [restartedMain] INFO  c.e.a.w.WatchallCollectorApplication - Started WatchallCollectorApplication in 1.417 seconds (process running for 1.702)
+2025-07-09 09:58:22 [scheduling-1] INFO  c.e.a.w.scheduler.WatchallScheduler - [Scheduler] Starting data collection cycle
+2025-07-09 09:58:22 [scheduling-1] INFO  c.e.a.w.s.WatchallCollectorService - === 수집 시작 ===
+2025-07-09 09:58:22 [scheduling-1] INFO  c.e.a.w.api.WatchallApiClient - [TEST MODE] 스킵: 토큰 발급
+2025-07-09 09:58:22 [scheduling-1] INFO  c.e.a.w.api.WatchallApiClient - [TEST MODE] 예시 PerformanceResponse 반환
+2025-07-09 09:58:22 [scheduling-1] INFO  o.a.k.c.producer.ProducerConfig - ProducerConfig values: 
+	acks = -1
+	auto.include.jmx.reporter = true
+	batch.size = 16384
+	bootstrap.servers = [192.168.101.162:9092]
+	buffer.memory = 33554432
+	client.dns.lookup = use_all_dns_ips
+	client.id = watchall-collector-producer-1
+	compression.gzip.level = -1
+	compression.lz4.level = 9
+	compression.type = none
+	compression.zstd.level = 3
+	connections.max.idle.ms = 540000
+	delivery.timeout.ms = 120000
+	enable.idempotence = true
+	enable.metrics.push = true
+	interceptor.classes = []
+	key.serializer = class org.apache.kafka.common.serialization.StringSerializer
+	linger.ms = 5
+	max.block.ms = 60000
+	max.in.flight.requests.per.connection = 5
+	max.request.size = 1048576
+	metadata.max.age.ms = 300000
+	metadata.max.idle.ms = 300000
+	metadata.recovery.strategy = none
+	metric.reporters = []
+	metrics.num.samples = 2
+	metrics.recording.level = INFO
+	metrics.sample.window.ms = 30000
+	partitioner.adaptive.partitioning.enable = true
+	partitioner.availability.timeout.ms = 0
+	partitioner.class = null
+	partitioner.ignore.keys = false
+	receive.buffer.bytes = 32768
+	reconnect.backoff.max.ms = 1000
+	reconnect.backoff.ms = 50
+	request.timeout.ms = 30000
+	retries = 3
+	retry.backoff.max.ms = 1000
+	retry.backoff.ms = 100
+	sasl.client.callback.handler.class = null
+	sasl.jaas.config = null
+	sasl.kerberos.kinit.cmd = /usr/bin/kinit
+	sasl.kerberos.min.time.before.relogin = 60000
+	sasl.kerberos.service.name = null
+	sasl.kerberos.ticket.renew.jitter = 0.05
+	sasl.kerberos.ticket.renew.window.factor = 0.8
+	sasl.login.callback.handler.class = null
+	sasl.login.class = null
+	sasl.login.connect.timeout.ms = null
+	sasl.login.read.timeout.ms = null
+	sasl.login.refresh.buffer.seconds = 300
+	sasl.login.refresh.min.period.seconds = 60
+	sasl.login.refresh.window.factor = 0.8
+	sasl.login.refresh.window.jitter = 0.05
+	sasl.login.retry.backoff.max.ms = 10000
+	sasl.login.retry.backoff.ms = 100
+	sasl.mechanism = GSSAPI
+	sasl.oauthbearer.clock.skew.seconds = 30
+	sasl.oauthbearer.expected.audience = null
+	sasl.oauthbearer.expected.issuer = null
+	sasl.oauthbearer.jwks.endpoint.refresh.ms = 3600000
+	sasl.oauthbearer.jwks.endpoint.retry.backoff.max.ms = 10000
+	sasl.oauthbearer.jwks.endpoint.retry.backoff.ms = 100
+	sasl.oauthbearer.jwks.endpoint.url = null
+	sasl.oauthbearer.scope.claim.name = scope
+	sasl.oauthbearer.sub.claim.name = sub
+	sasl.oauthbearer.token.endpoint.url = null
+	security.protocol = PLAINTEXT
+	security.providers = null
+	send.buffer.bytes = 131072
+	socket.connection.setup.timeout.max.ms = 30000
+	socket.connection.setup.timeout.ms = 10000
+	ssl.cipher.suites = null
+	ssl.enabled.protocols = [TLSv1.2, TLSv1.3]
+	ssl.endpoint.identification.algorithm = https
+	ssl.engine.factory.class = null
+	ssl.key.password = null
+	ssl.keymanager.algorithm = SunX509
+	ssl.keystore.certificate.chain = null
+	ssl.keystore.key = null
+	ssl.keystore.location = null
+	ssl.keystore.password = null
+	ssl.keystore.type = JKS
+	ssl.protocol = TLSv1.3
+	ssl.provider = null
+	ssl.secure.random.implementation = null
+	ssl.trustmanager.algorithm = PKIX
+	ssl.truststore.certificates = null
+	ssl.truststore.location = null
+	ssl.truststore.password = null
+	ssl.truststore.type = JKS
+	transaction.timeout.ms = 60000
+	transactional.id = null
+	value.serializer = class org.apache.kafka.common.serialization.StringSerializer
+
+2025-07-09 09:58:22 [scheduling-1] INFO  o.a.k.c.t.i.KafkaMetricsCollector - initializing Kafka metrics collector
+2025-07-09 09:58:22 [scheduling-1] INFO  o.a.k.clients.producer.KafkaProducer - [Producer clientId=watchall-collector-producer-1] Instantiated an idempotent producer.
+2025-07-09 09:58:22 [scheduling-1] INFO  o.a.kafka.common.utils.AppInfoParser - Kafka version: 3.8.1
+2025-07-09 09:58:22 [scheduling-1] INFO  o.a.kafka.common.utils.AppInfoParser - Kafka commitId: 70d6ff42debf7e17
+2025-07-09 09:58:22 [scheduling-1] INFO  o.a.kafka.common.utils.AppInfoParser - Kafka startTimeMs: 1752022702298
+2025-07-09 09:58:22 [kafka-producer-network-thread | watchall-collector-producer-1] INFO  org.apache.kafka.clients.Metadata - [Producer clientId=watchall-collector-producer-1] Cluster ID: NbgetnRxRnGlfQ4Kp-lljw
+2025-07-09 09:58:22 [kafka-producer-network-thread | watchall-collector-producer-1] INFO  o.a.k.c.p.i.TransactionManager - [Producer clientId=watchall-collector-producer-1] ProducerId set to 2006 with epoch 0
+2025-07-09 09:58:22 [scheduling-1] INFO  c.e.a.w.s.WatchallCollectorService - === 수집 완료 ===
+2025-07-09 09:58:22 [scheduling-1] INFO  c.e.a.w.scheduler.WatchallScheduler - [Scheduler] Data collection cycle completed
+2025-07-09 10:03:22 [scheduling-1] INFO  c.e.a.w.scheduler.WatchallScheduler - [Scheduler] Starting data collection cycle
+2025-07-09 10:03:22 [scheduling-1] INFO  c.e.a.w.s.WatchallCollectorService - === 수집 시작 ===
+2025-07-09 10:03:22 [scheduling-1] INFO  c.e.a.w.api.WatchallApiClient - [TEST MODE] 스킵: 토큰 발급
+2025-07-09 10:03:22 [scheduling-1] INFO  c.e.a.w.api.WatchallApiClient - [TEST MODE] 예시 PerformanceResponse 반환
+2025-07-09 10:03:22 [scheduling-1] INFO  c.e.a.w.s.WatchallCollectorService - === 수집 완료 ===
+2025-07-09 10:03:22 [scheduling-1] INFO  c.e.a.w.scheduler.WatchallScheduler - [Scheduler] Data collection cycle completed
+2025-07-09 10:07:22 [kafka-producer-network-thread | watchall-collector-producer-1] INFO  o.apache.kafka.clients.NetworkClient - [Producer clientId=watchall-collector-producer-1] Node -1 disconnected.
+2025-07-09 10:08:22 [scheduling-1] INFO  c.e.a.w.scheduler.WatchallScheduler - [Scheduler] Starting data collection cycle
+2025-07-09 10:08:22 [scheduling-1] INFO  c.e.a.w.s.WatchallCollectorService - === 수집 시작 ===
+2025-07-09 10:08:22 [scheduling-1] INFO  c.e.a.w.api.WatchallApiClient - [TEST MODE] 스킵: 토큰 발급
+2025-07-09 10:08:22 [scheduling-1] INFO  c.e.a.w.api.WatchallApiClient - [TEST MODE] 예시 PerformanceResponse 반환
+2025-07-09 10:08:22 [scheduling-1] INFO  c.e.a.w.s.WatchallCollectorService - === 수집 완료 ===
+2025-07-09 10:08:22 [scheduling-1] INFO  c.e.a.w.scheduler.WatchallScheduler - [Scheduler] Data collection cycle completed
+2025-07-09 10:13:22 [scheduling-1] INFO  c.e.a.w.scheduler.WatchallScheduler - [Scheduler] Starting data collection cycle
+2025-07-09 10:13:22 [scheduling-1] INFO  c.e.a.w.s.WatchallCollectorService - === 수집 시작 ===
+2025-07-09 10:13:22 [scheduling-1] INFO  c.e.a.w.api.WatchallApiClient - [TEST MODE] 스킵: 토큰 발급
+2025-07-09 10:13:22 [scheduling-1] INFO  c.e.a.w.api.WatchallApiClient - [TEST MODE] 예시 PerformanceResponse 반환
+2025-07-09 10:13:22 [scheduling-1] INFO  c.e.a.w.s.WatchallCollectorService - === 수집 완료 ===
+2025-07-09 10:13:22 [scheduling-1] INFO  c.e.a.w.scheduler.WatchallScheduler - [Scheduler] Data collection cycle completed
+2025-07-09 10:17:22 [kafka-producer-network-thread | watchall-collector-producer-1] INFO  o.apache.kafka.clients.NetworkClient - [Producer clientId=watchall-collector-producer-1] Node -1 disconnected.
+2025-07-09 10:18:22 [scheduling-1] INFO  c.e.a.w.scheduler.WatchallScheduler - [Scheduler] Starting data collection cycle
+2025-07-09 10:18:22 [scheduling-1] INFO  c.e.a.w.s.WatchallCollectorService - === 수집 시작 ===
+2025-07-09 10:18:22 [scheduling-1] INFO  c.e.a.w.api.WatchallApiClient - [TEST MODE] 스킵: 토큰 발급
+2025-07-09 10:18:22 [scheduling-1] INFO  c.e.a.w.api.WatchallApiClient - [TEST MODE] 예시 PerformanceResponse 반환
+2025-07-09 10:18:22 [scheduling-1] INFO  c.e.a.w.s.WatchallCollectorService - === 수집 완료 ===
+2025-07-09 10:18:22 [scheduling-1] INFO  c.e.a.w.scheduler.WatchallScheduler - [Scheduler] Data collection cycle completed
+2025-07-09 10:23:22 [scheduling-1] INFO  c.e.a.w.scheduler.WatchallScheduler - [Scheduler] Starting data collection cycle
+2025-07-09 10:23:22 [scheduling-1] INFO  c.e.a.w.s.WatchallCollectorService - === 수집 시작 ===
+2025-07-09 10:23:22 [scheduling-1] INFO  c.e.a.w.api.WatchallApiClient - [TEST MODE] 스킵: 토큰 발급
+2025-07-09 10:23:22 [scheduling-1] INFO  c.e.a.w.api.WatchallApiClient - [TEST MODE] 예시 PerformanceResponse 반환
+2025-07-09 10:23:22 [scheduling-1] INFO  c.e.a.w.s.WatchallCollectorService - === 수집 완료 ===
+2025-07-09 10:23:22 [scheduling-1] INFO  c.e.a.w.scheduler.WatchallScheduler - [Scheduler] Data collection cycle completed
+2025-07-09 10:26:51 [File Watcher] INFO  o.s.b.d.a.LocalDevToolsAutoConfiguration$RestartingClassPathChangeChangedEventListener - Restarting due to 23 class path changes (0 additions, 20 deletions, 3 modifications)
+2025-07-09 10:26:51 [Thread-1] INFO  o.s.b.w.e.tomcat.GracefulShutdown - Commencing graceful shutdown. Waiting for active requests to complete
+2025-07-09 10:26:51 [tomcat-shutdown] INFO  o.s.b.w.e.tomcat.GracefulShutdown - Graceful shutdown complete
+2025-07-09 10:26:51 [Thread-1] INFO  o.a.k.clients.producer.KafkaProducer - [Producer clientId=watchall-collector-producer-1] Closing the Kafka producer with timeoutMillis = 30000 ms.
+2025-07-09 10:26:51 [Thread-1] INFO  o.a.kafka.common.metrics.Metrics - Metrics scheduler closed
+2025-07-09 10:26:51 [Thread-1] INFO  o.a.kafka.common.metrics.Metrics - Closing reporter org.apache.kafka.common.metrics.JmxReporter
+2025-07-09 10:26:51 [Thread-1] INFO  o.a.kafka.common.metrics.Metrics - Closing reporter org.apache.kafka.common.telemetry.internals.ClientTelemetryReporter
+2025-07-09 10:26:51 [Thread-1] INFO  o.a.kafka.common.metrics.Metrics - Metrics reporters closed
+2025-07-09 10:26:51 [Thread-1] INFO  o.a.kafka.common.utils.AppInfoParser - App info kafka.producer for watchall-collector-producer-1 unregistered
+2025-07-09 10:26:51 [restartedMain] INFO  c.e.a.w.WatchallCollectorApplication - Starting WatchallCollectorApplication using Java 17.0.11 with PID 37617 (/Users/yerimlee/Desktop/watchall-collector/target/classes started by yerimlee in /Users/yerimlee/Desktop/watchall-collector)
+2025-07-09 10:26:51 [restartedMain] INFO  c.e.a.w.WatchallCollectorApplication - No active profile set, falling back to 1 default profile: "default"
+2025-07-09 10:26:51 [restartedMain] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat initialized with port 8282 (http)
+2025-07-09 10:26:51 [restartedMain] INFO  o.a.catalina.core.StandardService - Starting service [Tomcat]
+2025-07-09 10:26:51 [restartedMain] INFO  o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/10.1.42]
+2025-07-09 10:26:51 [restartedMain] INFO  o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
+2025-07-09 10:26:51 [restartedMain] INFO  o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 136 ms
+2025-07-09 10:26:52 [restartedMain] WARN  o.s.b.d.a.OptionalLiveReloadServer - Unable to start LiveReload server
+2025-07-09 10:26:52 [restartedMain] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat started on port 8282 (http) with context path '/'
+2025-07-09 10:26:52 [restartedMain] INFO  c.e.a.w.WatchallCollectorApplication - Started WatchallCollectorApplication in 0.251 seconds (process running for 1711.681)
+2025-07-09 10:26:52 [restartedMain] INFO  o.s.b.d.a.ConditionEvaluationDeltaLoggingListener - Condition evaluation delta:
+
+
+==========================
+CONDITION EVALUATION DELTA
+==========================
+
+
+Positive matches:
+-----------------
+
+   KafkaAutoConfiguration#kafkaProducerFactory matched:
+      - @ConditionalOnMissingBean (types: org.springframework.kafka.core.ProducerFactory; SearchStrategy: all) did not find any beans (OnBeanCondition)
+
+   KafkaAutoConfiguration#kafkaTemplate matched:
+      - @ConditionalOnMissingBean (types: org.springframework.kafka.core.KafkaTemplate; SearchStrategy: all) did not find any beans (OnBeanCondition)
+
+
+Negative matches:
+-----------------
+
+    None
+
+
+Exclusions:
+-----------
+
+    None
+
+
+Unconditional classes:
+----------------------
+
+    None
+
+
+
+2025-07-09 10:26:53 [File Watcher] INFO  o.s.b.d.a.LocalDevToolsAutoConfiguration$RestartingClassPathChangeChangedEventListener - Restarting due to 3 class path changes (3 additions, 0 deletions, 0 modifications)
+2025-07-09 10:26:53 [Thread-5] INFO  o.s.b.w.e.tomcat.GracefulShutdown - Commencing graceful shutdown. Waiting for active requests to complete
+2025-07-09 10:26:53 [tomcat-shutdown] INFO  o.s.b.w.e.tomcat.GracefulShutdown - Graceful shutdown complete
+2025-07-09 10:26:53 [restartedMain] INFO  c.e.a.w.WatchallCollectorApplication - Starting WatchallCollectorApplication using Java 17.0.11 with PID 37617 (/Users/yerimlee/Desktop/watchall-collector/target/classes started by yerimlee in /Users/yerimlee/Desktop/watchall-collector)
+2025-07-09 10:26:53 [restartedMain] INFO  c.e.a.w.WatchallCollectorApplication - No active profile set, falling back to 1 default profile: "default"
+2025-07-09 10:26:53 [restartedMain] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat initialized with port 8282 (http)
+2025-07-09 10:26:53 [restartedMain] INFO  o.a.catalina.core.StandardService - Starting service [Tomcat]
+2025-07-09 10:26:53 [restartedMain] INFO  o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/10.1.42]
+2025-07-09 10:26:53 [restartedMain] INFO  o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
+2025-07-09 10:26:53 [restartedMain] INFO  o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 100 ms
+2025-07-09 10:26:53 [restartedMain] WARN  o.s.b.d.a.OptionalLiveReloadServer - Unable to start LiveReload server
+2025-07-09 10:26:53 [restartedMain] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat started on port 8282 (http) with context path '/'
+2025-07-09 10:26:53 [restartedMain] INFO  c.e.a.w.WatchallCollectorApplication - Started WatchallCollectorApplication in 0.183 seconds (process running for 1713.303)
+2025-07-09 10:26:53 [restartedMain] INFO  o.s.b.d.a.ConditionEvaluationDeltaLoggingListener - Condition evaluation unchanged
+2025-07-09 10:27:13 [File Watcher] INFO  o.s.b.d.a.LocalDevToolsAutoConfiguration$RestartingClassPathChangeChangedEventListener - Restarting due to 21 class path changes (15 additions, 0 deletions, 6 modifications)
+2025-07-09 10:27:13 [Thread-9] INFO  o.s.b.w.e.tomcat.GracefulShutdown - Commencing graceful shutdown. Waiting for active requests to complete
+2025-07-09 10:27:13 [tomcat-shutdown] INFO  o.s.b.w.e.tomcat.GracefulShutdown - Graceful shutdown complete
+2025-07-09 10:27:13 [restartedMain] INFO  c.e.a.w.WatchallCollectorApplication - Starting WatchallCollectorApplication using Java 17.0.11 with PID 37617 (/Users/yerimlee/Desktop/watchall-collector/target/classes started by yerimlee in /Users/yerimlee/Desktop/watchall-collector)
+2025-07-09 10:27:13 [restartedMain] INFO  c.e.a.w.WatchallCollectorApplication - No active profile set, falling back to 1 default profile: "default"
+2025-07-09 10:27:13 [restartedMain] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat initialized with port 8282 (http)
+2025-07-09 10:27:13 [restartedMain] INFO  o.a.catalina.core.StandardService - Starting service [Tomcat]
+2025-07-09 10:27:13 [restartedMain] INFO  o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/10.1.42]
+2025-07-09 10:27:13 [restartedMain] INFO  o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
+2025-07-09 10:27:13 [restartedMain] INFO  o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 110 ms
+2025-07-09 10:27:13 [restartedMain] WARN  o.s.b.w.s.c.AnnotationConfigServletWebServerApplicationContext - Exception encountered during context initialization - cancelling refresh attempt: org.springframework.beans.factory.UnsatisfiedDependencyException: Error creating bean with name 'watchallScheduler' defined in file [/Users/yerimlee/Desktop/watchall-collector/target/classes/com/expressway/app/watchallcollector/scheduler/WatchallScheduler.class]: Unsatisfied dependency expressed through constructor parameter 0: Error creating bean with name 'watchallCollectorService' defined in file [/Users/yerimlee/Desktop/watchall-collector/target/classes/com/expressway/app/watchallcollector/service/WatchallCollectorService.class]: Unsatisfied dependency expressed through constructor parameter 1: No qualifying bean of type 'com.expressway.app.watchallcollector.service.ResourceMetadataService' available: expected at least 1 bean which qualifies as autowire candidate. Dependency annotations: {}
+2025-07-09 10:27:13 [restartedMain] INFO  o.a.catalina.core.StandardService - Stopping service [Tomcat]
+2025-07-09 10:27:13 [restartedMain] INFO  o.s.b.a.l.ConditionEvaluationReportLogger - 
+
+Error starting ApplicationContext. To display the condition evaluation report re-run your application with 'debug' enabled.
+2025-07-09 10:27:13 [restartedMain] ERROR o.s.b.d.LoggingFailureAnalysisReporter - 
+
+***************************
+APPLICATION FAILED TO START
+***************************
+
+Description:
+
+Parameter 1 of constructor in com.expressway.app.watchallcollector.service.WatchallCollectorService required a bean of type 'com.expressway.app.watchallcollector.service.ResourceMetadataService' that could not be found.
+
+
+Action:
+
+Consider defining a bean of type 'com.expressway.app.watchallcollector.service.ResourceMetadataService' in your configuration.
+
+2025-07-09 10:27:24 [restartedMain] INFO  c.e.a.w.WatchallCollectorApplication - Starting WatchallCollectorApplication using Java 17.0.11 with PID 37617 (/Users/yerimlee/Desktop/watchall-collector/target/classes started by yerimlee in /Users/yerimlee/Desktop/watchall-collector)
+2025-07-09 10:27:24 [restartedMain] INFO  c.e.a.w.WatchallCollectorApplication - No active profile set, falling back to 1 default profile: "default"
+2025-07-09 10:27:25 [restartedMain] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat initialized with port 8282 (http)
+2025-07-09 10:27:25 [restartedMain] INFO  o.a.catalina.core.StandardService - Starting service [Tomcat]
+2025-07-09 10:27:25 [restartedMain] INFO  o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/10.1.42]
+2025-07-09 10:27:25 [restartedMain] INFO  o.a.c.c.C.[Tomcat-1].[localhost].[/] - Initializing Spring embedded WebApplicationContext
+2025-07-09 10:27:25 [restartedMain] INFO  o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 154 ms
+2025-07-09 10:27:25 [restartedMain] WARN  o.s.b.d.a.OptionalLiveReloadServer - Unable to start LiveReload server
+2025-07-09 10:27:25 [restartedMain] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat started on port 8282 (http) with context path '/'
+2025-07-09 10:27:25 [restartedMain] INFO  c.e.a.w.WatchallCollectorApplication - Started WatchallCollectorApplication in 0.258 seconds (process running for 1744.686)
+2025-07-09 10:27:25 [restartedMain] INFO  o.s.b.d.a.ConditionEvaluationDeltaLoggingListener - Condition evaluation unchanged
+2025-07-09 10:27:26 [File Watcher] INFO  o.s.b.d.a.LocalDevToolsAutoConfiguration$RestartingClassPathChangeChangedEventListener - Restarting due to 20 class path changes (20 additions, 0 deletions, 0 modifications)
+2025-07-09 10:27:26 [Thread-13] INFO  o.s.b.w.e.tomcat.GracefulShutdown - Commencing graceful shutdown. Waiting for active requests to complete
+2025-07-09 10:27:26 [tomcat-shutdown] INFO  o.s.b.w.e.tomcat.GracefulShutdown - Graceful shutdown complete
+2025-07-09 10:27:26 [restartedMain] INFO  c.e.a.w.WatchallCollectorApplication - Starting WatchallCollectorApplication using Java 17.0.11 with PID 37617 (/Users/yerimlee/Desktop/watchall-collector/target/classes started by yerimlee in /Users/yerimlee/Desktop/watchall-collector)
+2025-07-09 10:27:26 [restartedMain] INFO  c.e.a.w.WatchallCollectorApplication - No active profile set, falling back to 1 default profile: "default"
+2025-07-09 10:27:26 [restartedMain] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat initialized with port 8282 (http)
+2025-07-09 10:27:26 [restartedMain] INFO  o.a.catalina.core.StandardService - Starting service [Tomcat]
+2025-07-09 10:27:26 [restartedMain] INFO  o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/10.1.42]
+2025-07-09 10:27:26 [restartedMain] INFO  o.a.c.c.C.[Tomcat-1].[localhost].[/] - Initializing Spring embedded WebApplicationContext
+2025-07-09 10:27:26 [restartedMain] INFO  o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 93 ms
+2025-07-09 10:27:26 [restartedMain] INFO  c.e.a.w.config.MetricsConfig - [MetricsConfig] metric-mapping.json 로드 완료: 3 entries
+2025-07-09 10:27:26 [restartedMain] WARN  o.s.b.d.a.OptionalLiveReloadServer - Unable to start LiveReload server
+2025-07-09 10:27:26 [restartedMain] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat started on port 8282 (http) with context path '/'
+2025-07-09 10:27:26 [restartedMain] INFO  c.e.a.w.WatchallCollectorApplication - Started WatchallCollectorApplication in 0.174 seconds (process running for 1746.297)
+2025-07-09 10:27:26 [scheduling-1] INFO  c.e.a.w.scheduler.WatchallScheduler - [Scheduler] Starting data collection cycle
+2025-07-09 10:27:26 [scheduling-1] INFO  c.e.a.w.s.WatchallCollectorService - === 수집 시작 ===
+2025-07-09 10:27:26 [scheduling-1] INFO  c.e.a.w.api.WatchallApiClient - [TEST MODE] 스킵: 토큰 발급
+2025-07-09 10:27:26 [restartedMain] INFO  o.s.b.d.a.ConditionEvaluationDeltaLoggingListener - Condition evaluation delta:
+
+
+==========================
+CONDITION EVALUATION DELTA
+==========================
+
+
+Positive matches:
+-----------------
+
+    None
+
+
+Negative matches:
+-----------------
+
+   KafkaAutoConfiguration#kafkaProducerFactory:
+      Did not match:
+         - @ConditionalOnMissingBean (types: org.springframework.kafka.core.ProducerFactory; SearchStrategy: all) found beans of type 'org.springframework.kafka.core.ProducerFactory' producerFactory (OnBeanCondition)
+
+   KafkaAutoConfiguration#kafkaTemplate:
+      Did not match:
+         - @ConditionalOnMissingBean (types: org.springframework.kafka.core.KafkaTemplate; SearchStrategy: all) found beans of type 'org.springframework.kafka.core.KafkaTemplate' kafkaTemplate (OnBeanCondition)
+
+
+Exclusions:
+-----------
+
+    None
+
+
+Unconditional classes:
+----------------------
+
+    None
+
+
+
+2025-07-09 10:27:26 [scheduling-1] INFO  c.e.a.w.api.WatchallApiClient - [TEST MODE] 예시 PerformanceResponse 반환
+2025-07-09 10:27:26 [scheduling-1] INFO  o.a.k.c.producer.ProducerConfig - ProducerConfig values: 
+	acks = -1
+	auto.include.jmx.reporter = true
+	batch.size = 16384
+	bootstrap.servers = [192.168.101.162:9092]
+	buffer.memory = 33554432
+	client.dns.lookup = use_all_dns_ips
+	client.id = watchall-collector-producer-1
+	compression.gzip.level = -1
+	compression.lz4.level = 9
+	compression.type = none
+	compression.zstd.level = 3
+	connections.max.idle.ms = 540000
+	delivery.timeout.ms = 120000
+	enable.idempotence = true
+	enable.metrics.push = true
+	interceptor.classes = []
+	key.serializer = class org.apache.kafka.common.serialization.StringSerializer
+	linger.ms = 5
+	max.block.ms = 60000
+	max.in.flight.requests.per.connection = 5
+	max.request.size = 1048576
+	metadata.max.age.ms = 300000
+	metadata.max.idle.ms = 300000
+	metadata.recovery.strategy = none
+	metric.reporters = []
+	metrics.num.samples = 2
+	metrics.recording.level = INFO
+	metrics.sample.window.ms = 30000
+	partitioner.adaptive.partitioning.enable = true
+	partitioner.availability.timeout.ms = 0
+	partitioner.class = null
+	partitioner.ignore.keys = false
+	receive.buffer.bytes = 32768
+	reconnect.backoff.max.ms = 1000
+	reconnect.backoff.ms = 50
+	request.timeout.ms = 30000
+	retries = 3
+	retry.backoff.max.ms = 1000
+	retry.backoff.ms = 100
+	sasl.client.callback.handler.class = null
+	sasl.jaas.config = null
+	sasl.kerberos.kinit.cmd = /usr/bin/kinit
+	sasl.kerberos.min.time.before.relogin = 60000
+	sasl.kerberos.service.name = null
+	sasl.kerberos.ticket.renew.jitter = 0.05
+	sasl.kerberos.ticket.renew.window.factor = 0.8
+	sasl.login.callback.handler.class = null
+	sasl.login.class = null
+	sasl.login.connect.timeout.ms = null
+	sasl.login.read.timeout.ms = null
+	sasl.login.refresh.buffer.seconds = 300
+	sasl.login.refresh.min.period.seconds = 60
+	sasl.login.refresh.window.factor = 0.8
+	sasl.login.refresh.window.jitter = 0.05
+	sasl.login.retry.backoff.max.ms = 10000
+	sasl.login.retry.backoff.ms = 100
+	sasl.mechanism = GSSAPI
+	sasl.oauthbearer.clock.skew.seconds = 30
+	sasl.oauthbearer.expected.audience = null
+	sasl.oauthbearer.expected.issuer = null
+	sasl.oauthbearer.jwks.endpoint.refresh.ms = 3600000
+	sasl.oauthbearer.jwks.endpoint.retry.backoff.max.ms = 10000
+	sasl.oauthbearer.jwks.endpoint.retry.backoff.ms = 100
+	sasl.oauthbearer.jwks.endpoint.url = null
+	sasl.oauthbearer.scope.claim.name = scope
+	sasl.oauthbearer.sub.claim.name = sub
+	sasl.oauthbearer.token.endpoint.url = null
+	security.protocol = PLAINTEXT
+	security.providers = null
+	send.buffer.bytes = 131072
+	socket.connection.setup.timeout.max.ms = 30000
+	socket.connection.setup.timeout.ms = 10000
+	ssl.cipher.suites = null
+	ssl.enabled.protocols = [TLSv1.2, TLSv1.3]
+	ssl.endpoint.identification.algorithm = https
+	ssl.engine.factory.class = null
+	ssl.key.password = null
+	ssl.keymanager.algorithm = SunX509
+	ssl.keystore.certificate.chain = null
+	ssl.keystore.key = null
+	ssl.keystore.location = null
+	ssl.keystore.password = null
+	ssl.keystore.type = JKS
+	ssl.protocol = TLSv1.3
+	ssl.provider = null
+	ssl.secure.random.implementation = null
+	ssl.trustmanager.algorithm = PKIX
+	ssl.truststore.certificates = null
+	ssl.truststore.location = null
+	ssl.truststore.password = null
+	ssl.truststore.type = JKS
+	transaction.timeout.ms = 60000
+	transactional.id = null
+	value.serializer = class org.apache.kafka.common.serialization.StringSerializer
+
+2025-07-09 10:27:26 [scheduling-1] INFO  o.a.k.c.t.i.KafkaMetricsCollector - initializing Kafka metrics collector
+2025-07-09 10:27:26 [scheduling-1] INFO  o.a.k.clients.producer.KafkaProducer - [Producer clientId=watchall-collector-producer-1] Instantiated an idempotent producer.
+2025-07-09 10:27:26 [scheduling-1] INFO  o.a.kafka.common.utils.AppInfoParser - Kafka version: 3.8.1
+2025-07-09 10:27:26 [scheduling-1] INFO  o.a.kafka.common.utils.AppInfoParser - Kafka commitId: 70d6ff42debf7e17
+2025-07-09 10:27:26 [scheduling-1] INFO  o.a.kafka.common.utils.AppInfoParser - Kafka startTimeMs: 1752024446759
+2025-07-09 10:27:26 [kafka-producer-network-thread | watchall-collector-producer-1] INFO  org.apache.kafka.clients.Metadata - [Producer clientId=watchall-collector-producer-1] Cluster ID: NbgetnRxRnGlfQ4Kp-lljw
+2025-07-09 10:27:26 [kafka-producer-network-thread | watchall-collector-producer-1] INFO  o.a.k.c.p.i.TransactionManager - [Producer clientId=watchall-collector-producer-1] ProducerId set to 2008 with epoch 0
+2025-07-09 10:27:26 [scheduling-1] INFO  c.e.a.w.s.WatchallCollectorService - === 수집 완료 ===
+2025-07-09 10:27:26 [scheduling-1] INFO  c.e.a.w.scheduler.WatchallScheduler - [Scheduler] Data collection cycle completed
+2025-07-09 10:27:30 [restartedMain] INFO  c.e.a.w.WatchallCollectorApplication - Starting WatchallCollectorApplication using Java 17.0.11 with PID 45982 (/Users/yerimlee/Desktop/watchall-collector/target/classes started by yerimlee in /Users/yerimlee/Desktop/watchall-collector)
+2025-07-09 10:27:30 [restartedMain] INFO  c.e.a.w.WatchallCollectorApplication - No active profile set, falling back to 1 default profile: "default"
+2025-07-09 10:27:30 [restartedMain] INFO  o.s.b.d.e.DevToolsPropertyDefaultsPostProcessor - Devtools property defaults active! Set 'spring.devtools.add-properties' to 'false' to disable
+2025-07-09 10:27:30 [restartedMain] INFO  o.s.b.d.e.DevToolsPropertyDefaultsPostProcessor - For additional web related logging consider setting the 'logging.level.web' property to 'DEBUG'
+2025-07-09 10:27:31 [restartedMain] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat initialized with port 8282 (http)
+2025-07-09 10:27:31 [restartedMain] INFO  o.a.catalina.core.StandardService - Starting service [Tomcat]
+2025-07-09 10:27:31 [restartedMain] INFO  o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/10.1.42]
+2025-07-09 10:27:31 [restartedMain] INFO  o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
+2025-07-09 10:27:31 [restartedMain] INFO  o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 625 ms
+2025-07-09 10:27:31 [restartedMain] INFO  c.e.a.w.config.MetricsConfig - [MetricsConfig] metric-mapping.json 로드 완료: 3 entries
+2025-07-09 10:27:31 [restartedMain] WARN  o.s.b.d.a.OptionalLiveReloadServer - Unable to start LiveReload server
+2025-07-09 10:27:31 [restartedMain] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat started on port 8282 (http) with context path '/'
+2025-07-09 10:27:31 [restartedMain] INFO  c.e.a.w.WatchallCollectorApplication - Started WatchallCollectorApplication in 1.511 seconds (process running for 2.229)
+2025-07-09 10:27:31 [scheduling-1] INFO  c.e.a.w.scheduler.WatchallScheduler - [Scheduler] Starting data collection cycle
+2025-07-09 10:27:31 [scheduling-1] INFO  c.e.a.w.s.WatchallCollectorService - === 수집 시작 ===
+2025-07-09 10:27:31 [scheduling-1] INFO  c.e.a.w.api.WatchallApiClient - [TEST MODE] 스킵: 토큰 발급
+2025-07-09 10:27:31 [scheduling-1] INFO  c.e.a.w.api.WatchallApiClient - [TEST MODE] 예시 PerformanceResponse 반환
+2025-07-09 10:27:31 [scheduling-1] INFO  o.a.k.c.producer.ProducerConfig - ProducerConfig values: 
+	acks = -1
+	auto.include.jmx.reporter = true
+	batch.size = 16384
+	bootstrap.servers = [192.168.101.162:9092]
+	buffer.memory = 33554432
+	client.dns.lookup = use_all_dns_ips
+	client.id = watchall-collector-producer-1
+	compression.gzip.level = -1
+	compression.lz4.level = 9
+	compression.type = none
+	compression.zstd.level = 3
+	connections.max.idle.ms = 540000
+	delivery.timeout.ms = 120000
+	enable.idempotence = true
+	enable.metrics.push = true
+	interceptor.classes = []
+	key.serializer = class org.apache.kafka.common.serialization.StringSerializer
+	linger.ms = 5
+	max.block.ms = 60000
+	max.in.flight.requests.per.connection = 5
+	max.request.size = 1048576
+	metadata.max.age.ms = 300000
+	metadata.max.idle.ms = 300000
+	metadata.recovery.strategy = none
+	metric.reporters = []
+	metrics.num.samples = 2
+	metrics.recording.level = INFO
+	metrics.sample.window.ms = 30000
+	partitioner.adaptive.partitioning.enable = true
+	partitioner.availability.timeout.ms = 0
+	partitioner.class = null
+	partitioner.ignore.keys = false
+	receive.buffer.bytes = 32768
+	reconnect.backoff.max.ms = 1000
+	reconnect.backoff.ms = 50
+	request.timeout.ms = 30000
+	retries = 3
+	retry.backoff.max.ms = 1000
+	retry.backoff.ms = 100
+	sasl.client.callback.handler.class = null
+	sasl.jaas.config = null
+	sasl.kerberos.kinit.cmd = /usr/bin/kinit
+	sasl.kerberos.min.time.before.relogin = 60000
+	sasl.kerberos.service.name = null
+	sasl.kerberos.ticket.renew.jitter = 0.05
+	sasl.kerberos.ticket.renew.window.factor = 0.8
+	sasl.login.callback.handler.class = null
+	sasl.login.class = null
+	sasl.login.connect.timeout.ms = null
+	sasl.login.read.timeout.ms = null
+	sasl.login.refresh.buffer.seconds = 300
+	sasl.login.refresh.min.period.seconds = 60
+	sasl.login.refresh.window.factor = 0.8
+	sasl.login.refresh.window.jitter = 0.05
+	sasl.login.retry.backoff.max.ms = 10000
+	sasl.login.retry.backoff.ms = 100
+	sasl.mechanism = GSSAPI
+	sasl.oauthbearer.clock.skew.seconds = 30
+	sasl.oauthbearer.expected.audience = null
+	sasl.oauthbearer.expected.issuer = null
+	sasl.oauthbearer.jwks.endpoint.refresh.ms = 3600000
+	sasl.oauthbearer.jwks.endpoint.retry.backoff.max.ms = 10000
+	sasl.oauthbearer.jwks.endpoint.retry.backoff.ms = 100
+	sasl.oauthbearer.jwks.endpoint.url = null
+	sasl.oauthbearer.scope.claim.name = scope
+	sasl.oauthbearer.sub.claim.name = sub
+	sasl.oauthbearer.token.endpoint.url = null
+	security.protocol = PLAINTEXT
+	security.providers = null
+	send.buffer.bytes = 131072
+	socket.connection.setup.timeout.max.ms = 30000
+	socket.connection.setup.timeout.ms = 10000
+	ssl.cipher.suites = null
+	ssl.enabled.protocols = [TLSv1.2, TLSv1.3]
+	ssl.endpoint.identification.algorithm = https
+	ssl.engine.factory.class = null
+	ssl.key.password = null
+	ssl.keymanager.algorithm = SunX509
+	ssl.keystore.certificate.chain = null
+	ssl.keystore.key = null
+	ssl.keystore.location = null
+	ssl.keystore.password = null
+	ssl.keystore.type = JKS
+	ssl.protocol = TLSv1.3
+	ssl.provider = null
+	ssl.secure.random.implementation = null
+	ssl.trustmanager.algorithm = PKIX
+	ssl.truststore.certificates = null
+	ssl.truststore.location = null
+	ssl.truststore.password = null
+	ssl.truststore.type = JKS
+	transaction.timeout.ms = 60000
+	transactional.id = null
+	value.serializer = class org.apache.kafka.common.serialization.StringSerializer
+
+2025-07-09 10:27:31 [scheduling-1] INFO  o.a.k.c.t.i.KafkaMetricsCollector - initializing Kafka metrics collector
+2025-07-09 10:27:31 [scheduling-1] INFO  o.a.k.clients.producer.KafkaProducer - [Producer clientId=watchall-collector-producer-1] Instantiated an idempotent producer.
+2025-07-09 10:27:31 [scheduling-1] INFO  o.a.kafka.common.utils.AppInfoParser - Kafka version: 3.8.1
+2025-07-09 10:27:31 [scheduling-1] INFO  o.a.kafka.common.utils.AppInfoParser - Kafka commitId: 70d6ff42debf7e17
+2025-07-09 10:27:31 [scheduling-1] INFO  o.a.kafka.common.utils.AppInfoParser - Kafka startTimeMs: 1752024451632
+2025-07-09 10:27:31 [kafka-producer-network-thread | watchall-collector-producer-1] INFO  org.apache.kafka.clients.Metadata - [Producer clientId=watchall-collector-producer-1] Cluster ID: NbgetnRxRnGlfQ4Kp-lljw
+2025-07-09 10:27:31 [kafka-producer-network-thread | watchall-collector-producer-1] INFO  o.a.k.c.p.i.TransactionManager - [Producer clientId=watchall-collector-producer-1] ProducerId set to 2009 with epoch 0
+2025-07-09 10:27:31 [scheduling-1] INFO  c.e.a.w.s.WatchallCollectorService - === 수집 완료 ===
+2025-07-09 10:27:31 [scheduling-1] INFO  c.e.a.w.scheduler.WatchallScheduler - [Scheduler] Data collection cycle completed
+2025-07-09 10:32:21 [restartedMain] INFO  c.e.a.w.WatchallCollectorApplication - Starting WatchallCollectorApplication using Java 17.0.11 with PID 64404 (/Users/yerimlee/Desktop/watchall-collector/target/classes started by yerimlee in /Users/yerimlee/Desktop/watchall-collector)
+2025-07-09 10:32:21 [restartedMain] INFO  c.e.a.w.WatchallCollectorApplication - No active profile set, falling back to 1 default profile: "default"
+2025-07-09 10:32:21 [restartedMain] INFO  o.s.b.d.e.DevToolsPropertyDefaultsPostProcessor - Devtools property defaults active! Set 'spring.devtools.add-properties' to 'false' to disable
+2025-07-09 10:32:21 [restartedMain] INFO  o.s.b.d.e.DevToolsPropertyDefaultsPostProcessor - For additional web related logging consider setting the 'logging.level.web' property to 'DEBUG'
+2025-07-09 10:32:22 [restartedMain] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat initialized with port 8282 (http)
+2025-07-09 10:32:22 [restartedMain] INFO  o.a.catalina.core.StandardService - Starting service [Tomcat]
+2025-07-09 10:32:22 [restartedMain] INFO  o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/10.1.42]
+2025-07-09 10:32:22 [restartedMain] INFO  o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
+2025-07-09 10:32:22 [restartedMain] INFO  o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 602 ms
+2025-07-09 10:32:22 [restartedMain] INFO  c.e.a.w.config.MetricsConfig - [MetricsConfig] metric-mapping.json 로드 완료: 3 entries
+2025-07-09 10:32:22 [restartedMain] WARN  o.s.b.d.a.OptionalLiveReloadServer - Unable to start LiveReload server
+2025-07-09 10:32:22 [restartedMain] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat started on port 8282 (http) with context path '/'
+2025-07-09 10:32:22 [restartedMain] INFO  c.e.a.w.WatchallCollectorApplication - Started WatchallCollectorApplication in 1.362 seconds (process running for 1.922)
+2025-07-09 10:32:22 [scheduling-1] INFO  c.e.a.w.scheduler.WatchallScheduler - [Scheduler] Starting data collection cycle
+2025-07-09 10:32:22 [scheduling-1] INFO  c.e.a.w.s.WatchallCollectorService - === 수집 시작 ===
+2025-07-09 10:32:22 [scheduling-1] INFO  c.e.a.w.api.WatchallApiClient - [TEST MODE] 스킵: 토큰 발급
+2025-07-09 10:32:23 [scheduling-1] INFO  c.e.a.w.api.WatchallApiClient - [TEST MODE] 예시 PerformanceResponse 반환
+2025-07-09 10:32:23 [scheduling-1] INFO  o.a.k.c.producer.ProducerConfig - ProducerConfig values: 
+	acks = -1
+	auto.include.jmx.reporter = true
+	batch.size = 16384
+	bootstrap.servers = [192.168.101.162:9092]
+	buffer.memory = 33554432
+	client.dns.lookup = use_all_dns_ips
+	client.id = watchall-collector-producer-1
+	compression.gzip.level = -1
+	compression.lz4.level = 9
+	compression.type = none
+	compression.zstd.level = 3
+	connections.max.idle.ms = 540000
+	delivery.timeout.ms = 120000
+	enable.idempotence = true
+	enable.metrics.push = true
+	interceptor.classes = []
+	key.serializer = class org.apache.kafka.common.serialization.StringSerializer
+	linger.ms = 5
+	max.block.ms = 60000
+	max.in.flight.requests.per.connection = 5
+	max.request.size = 1048576
+	metadata.max.age.ms = 300000
+	metadata.max.idle.ms = 300000
+	metadata.recovery.strategy = none
+	metric.reporters = []
+	metrics.num.samples = 2
+	metrics.recording.level = INFO
+	metrics.sample.window.ms = 30000
+	partitioner.adaptive.partitioning.enable = true
+	partitioner.availability.timeout.ms = 0
+	partitioner.class = null
+	partitioner.ignore.keys = false
+	receive.buffer.bytes = 32768
+	reconnect.backoff.max.ms = 1000
+	reconnect.backoff.ms = 50
+	request.timeout.ms = 30000
+	retries = 3
+	retry.backoff.max.ms = 1000
+	retry.backoff.ms = 100
+	sasl.client.callback.handler.class = null
+	sasl.jaas.config = null
+	sasl.kerberos.kinit.cmd = /usr/bin/kinit
+	sasl.kerberos.min.time.before.relogin = 60000
+	sasl.kerberos.service.name = null
+	sasl.kerberos.ticket.renew.jitter = 0.05
+	sasl.kerberos.ticket.renew.window.factor = 0.8
+	sasl.login.callback.handler.class = null
+	sasl.login.class = null
+	sasl.login.connect.timeout.ms = null
+	sasl.login.read.timeout.ms = null
+	sasl.login.refresh.buffer.seconds = 300
+	sasl.login.refresh.min.period.seconds = 60
+	sasl.login.refresh.window.factor = 0.8
+	sasl.login.refresh.window.jitter = 0.05
+	sasl.login.retry.backoff.max.ms = 10000
+	sasl.login.retry.backoff.ms = 100
+	sasl.mechanism = GSSAPI
+	sasl.oauthbearer.clock.skew.seconds = 30
+	sasl.oauthbearer.expected.audience = null
+	sasl.oauthbearer.expected.issuer = null
+	sasl.oauthbearer.jwks.endpoint.refresh.ms = 3600000
+	sasl.oauthbearer.jwks.endpoint.retry.backoff.max.ms = 10000
+	sasl.oauthbearer.jwks.endpoint.retry.backoff.ms = 100
+	sasl.oauthbearer.jwks.endpoint.url = null
+	sasl.oauthbearer.scope.claim.name = scope
+	sasl.oauthbearer.sub.claim.name = sub
+	sasl.oauthbearer.token.endpoint.url = null
+	security.protocol = PLAINTEXT
+	security.providers = null
+	send.buffer.bytes = 131072
+	socket.connection.setup.timeout.max.ms = 30000
+	socket.connection.setup.timeout.ms = 10000
+	ssl.cipher.suites = null
+	ssl.enabled.protocols = [TLSv1.2, TLSv1.3]
+	ssl.endpoint.identification.algorithm = https
+	ssl.engine.factory.class = null
+	ssl.key.password = null
+	ssl.keymanager.algorithm = SunX509
+	ssl.keystore.certificate.chain = null
+	ssl.keystore.key = null
+	ssl.keystore.location = null
+	ssl.keystore.password = null
+	ssl.keystore.type = JKS
+	ssl.protocol = TLSv1.3
+	ssl.provider = null
+	ssl.secure.random.implementation = null
+	ssl.trustmanager.algorithm = PKIX
+	ssl.truststore.certificates = null
+	ssl.truststore.location = null
+	ssl.truststore.password = null
+	ssl.truststore.type = JKS
+	transaction.timeout.ms = 60000
+	transactional.id = null
+	value.serializer = class org.apache.kafka.common.serialization.StringSerializer
+
+2025-07-09 10:32:23 [scheduling-1] INFO  o.a.k.c.t.i.KafkaMetricsCollector - initializing Kafka metrics collector
+2025-07-09 10:32:23 [scheduling-1] INFO  o.a.k.clients.producer.KafkaProducer - [Producer clientId=watchall-collector-producer-1] Instantiated an idempotent producer.
+2025-07-09 10:32:23 [scheduling-1] INFO  o.a.kafka.common.utils.AppInfoParser - Kafka version: 3.8.1
+2025-07-09 10:32:23 [scheduling-1] INFO  o.a.kafka.common.utils.AppInfoParser - Kafka commitId: 70d6ff42debf7e17
+2025-07-09 10:32:23 [scheduling-1] INFO  o.a.kafka.common.utils.AppInfoParser - Kafka startTimeMs: 1752024743123
+2025-07-09 10:32:23 [kafka-producer-network-thread | watchall-collector-producer-1] INFO  org.apache.kafka.clients.Metadata - [Producer clientId=watchall-collector-producer-1] Cluster ID: NbgetnRxRnGlfQ4Kp-lljw
+2025-07-09 10:32:23 [kafka-producer-network-thread | watchall-collector-producer-1] INFO  o.a.k.c.p.i.TransactionManager - [Producer clientId=watchall-collector-producer-1] ProducerId set to 2010 with epoch 0
+2025-07-09 10:32:23 [scheduling-1] INFO  c.e.a.w.s.WatchallCollectorService - === 수집 완료 ===
+2025-07-09 10:32:23 [scheduling-1] INFO  c.e.a.w.scheduler.WatchallScheduler - [Scheduler] Data collection cycle completed
+2025-07-09 10:32:37 [restartedMain] INFO  c.e.a.w.WatchallCollectorApplication - Starting WatchallCollectorApplication using Java 17.0.11 with PID 65928 (/Users/yerimlee/Desktop/watchall-collector/target/classes started by yerimlee in /Users/yerimlee/Desktop/watchall-collector)
+2025-07-09 10:32:37 [restartedMain] INFO  c.e.a.w.WatchallCollectorApplication - No active profile set, falling back to 1 default profile: "default"
+2025-07-09 10:32:37 [restartedMain] INFO  o.s.b.d.e.DevToolsPropertyDefaultsPostProcessor - Devtools property defaults active! Set 'spring.devtools.add-properties' to 'false' to disable
+2025-07-09 10:32:37 [restartedMain] INFO  o.s.b.d.e.DevToolsPropertyDefaultsPostProcessor - For additional web related logging consider setting the 'logging.level.web' property to 'DEBUG'
+2025-07-09 10:32:38 [restartedMain] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat initialized with port 8282 (http)
+2025-07-09 10:32:38 [restartedMain] INFO  o.a.catalina.core.StandardService - Starting service [Tomcat]
+2025-07-09 10:32:38 [restartedMain] INFO  o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/10.1.42]
+2025-07-09 10:32:38 [restartedMain] INFO  o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
+2025-07-09 10:32:38 [restartedMain] INFO  o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 665 ms
+2025-07-09 10:32:38 [restartedMain] INFO  c.e.a.w.config.MetricsConfig - [MetricsConfig] metric-mapping.json 로드 완료: 3 entries
+2025-07-09 10:32:38 [restartedMain] WARN  o.s.b.d.a.OptionalLiveReloadServer - Unable to start LiveReload server
+2025-07-09 10:32:38 [restartedMain] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat started on port 8282 (http) with context path '/'
+2025-07-09 10:32:38 [restartedMain] INFO  c.e.a.w.WatchallCollectorApplication - Started WatchallCollectorApplication in 1.255 seconds (process running for 1.512)
+2025-07-09 10:32:38 [scheduling-1] INFO  c.e.a.w.scheduler.WatchallScheduler - [Scheduler] Starting data collection cycle
+2025-07-09 10:32:38 [scheduling-1] INFO  c.e.a.w.s.WatchallCollectorService - === 수집 시작 ===
+2025-07-09 10:32:38 [scheduling-1] INFO  c.e.a.w.api.WatchallApiClient - [TEST MODE] 스킵: 토큰 발급
+2025-07-09 10:32:38 [scheduling-1] INFO  c.e.a.w.api.WatchallApiClient - [TEST MODE] 예시 PerformanceResponse 반환
+2025-07-09 10:32:38 [scheduling-1] INFO  o.a.k.c.producer.ProducerConfig - ProducerConfig values: 
+	acks = -1
+	auto.include.jmx.reporter = true
+	batch.size = 16384
+	bootstrap.servers = [192.168.101.162:9092]
+	buffer.memory = 33554432
+	client.dns.lookup = use_all_dns_ips
+	client.id = watchall-collector-producer-1
+	compression.gzip.level = -1
+	compression.lz4.level = 9
+	compression.type = none
+	compression.zstd.level = 3
+	connections.max.idle.ms = 540000
+	delivery.timeout.ms = 120000
+	enable.idempotence = true
+	enable.metrics.push = true
+	interceptor.classes = []
+	key.serializer = class org.apache.kafka.common.serialization.StringSerializer
+	linger.ms = 5
+	max.block.ms = 60000
+	max.in.flight.requests.per.connection = 5
+	max.request.size = 1048576
+	metadata.max.age.ms = 300000
+	metadata.max.idle.ms = 300000
+	metadata.recovery.strategy = none
+	metric.reporters = []
+	metrics.num.samples = 2
+	metrics.recording.level = INFO
+	metrics.sample.window.ms = 30000
+	partitioner.adaptive.partitioning.enable = true
+	partitioner.availability.timeout.ms = 0
+	partitioner.class = null
+	partitioner.ignore.keys = false
+	receive.buffer.bytes = 32768
+	reconnect.backoff.max.ms = 1000
+	reconnect.backoff.ms = 50
+	request.timeout.ms = 30000
+	retries = 3
+	retry.backoff.max.ms = 1000
+	retry.backoff.ms = 100
+	sasl.client.callback.handler.class = null
+	sasl.jaas.config = null
+	sasl.kerberos.kinit.cmd = /usr/bin/kinit
+	sasl.kerberos.min.time.before.relogin = 60000
+	sasl.kerberos.service.name = null
+	sasl.kerberos.ticket.renew.jitter = 0.05
+	sasl.kerberos.ticket.renew.window.factor = 0.8
+	sasl.login.callback.handler.class = null
+	sasl.login.class = null
+	sasl.login.connect.timeout.ms = null
+	sasl.login.read.timeout.ms = null
+	sasl.login.refresh.buffer.seconds = 300
+	sasl.login.refresh.min.period.seconds = 60
+	sasl.login.refresh.window.factor = 0.8
+	sasl.login.refresh.window.jitter = 0.05
+	sasl.login.retry.backoff.max.ms = 10000
+	sasl.login.retry.backoff.ms = 100
+	sasl.mechanism = GSSAPI
+	sasl.oauthbearer.clock.skew.seconds = 30
+	sasl.oauthbearer.expected.audience = null
+	sasl.oauthbearer.expected.issuer = null
+	sasl.oauthbearer.jwks.endpoint.refresh.ms = 3600000
+	sasl.oauthbearer.jwks.endpoint.retry.backoff.max.ms = 10000
+	sasl.oauthbearer.jwks.endpoint.retry.backoff.ms = 100
+	sasl.oauthbearer.jwks.endpoint.url = null
+	sasl.oauthbearer.scope.claim.name = scope
+	sasl.oauthbearer.sub.claim.name = sub
+	sasl.oauthbearer.token.endpoint.url = null
+	security.protocol = PLAINTEXT
+	security.providers = null
+	send.buffer.bytes = 131072
+	socket.connection.setup.timeout.max.ms = 30000
+	socket.connection.setup.timeout.ms = 10000
+	ssl.cipher.suites = null
+	ssl.enabled.protocols = [TLSv1.2, TLSv1.3]
+	ssl.endpoint.identification.algorithm = https
+	ssl.engine.factory.class = null
+	ssl.key.password = null
+	ssl.keymanager.algorithm = SunX509
+	ssl.keystore.certificate.chain = null
+	ssl.keystore.key = null
+	ssl.keystore.location = null
+	ssl.keystore.password = null
+	ssl.keystore.type = JKS
+	ssl.protocol = TLSv1.3
+	ssl.provider = null
+	ssl.secure.random.implementation = null
+	ssl.trustmanager.algorithm = PKIX
+	ssl.truststore.certificates = null
+	ssl.truststore.location = null
+	ssl.truststore.password = null
+	ssl.truststore.type = JKS
+	transaction.timeout.ms = 60000
+	transactional.id = null
+	value.serializer = class org.apache.kafka.common.serialization.StringSerializer
+
+2025-07-09 10:32:38 [scheduling-1] INFO  o.a.k.c.t.i.KafkaMetricsCollector - initializing Kafka metrics collector
+2025-07-09 10:32:38 [scheduling-1] INFO  o.a.k.clients.producer.KafkaProducer - [Producer clientId=watchall-collector-producer-1] Instantiated an idempotent producer.
+2025-07-09 10:32:38 [scheduling-1] INFO  o.a.kafka.common.utils.AppInfoParser - Kafka version: 3.8.1
+2025-07-09 10:32:38 [scheduling-1] INFO  o.a.kafka.common.utils.AppInfoParser - Kafka commitId: 70d6ff42debf7e17
+2025-07-09 10:32:38 [scheduling-1] INFO  o.a.kafka.common.utils.AppInfoParser - Kafka startTimeMs: 1752024758828
+2025-07-09 10:32:38 [kafka-producer-network-thread | watchall-collector-producer-1] INFO  org.apache.kafka.clients.Metadata - [Producer clientId=watchall-collector-producer-1] Cluster ID: NbgetnRxRnGlfQ4Kp-lljw
+2025-07-09 10:32:38 [kafka-producer-network-thread | watchall-collector-producer-1] INFO  o.a.k.c.p.i.TransactionManager - [Producer clientId=watchall-collector-producer-1] ProducerId set to 2011 with epoch 0
+2025-07-09 10:32:38 [scheduling-1] INFO  c.e.a.w.s.WatchallCollectorService - === 수집 완료 ===
+2025-07-09 10:32:38 [scheduling-1] INFO  c.e.a.w.scheduler.WatchallScheduler - [Scheduler] Data collection cycle completed
+2025-07-09 10:37:38 [scheduling-1] INFO  c.e.a.w.scheduler.WatchallScheduler - [Scheduler] Starting data collection cycle
+2025-07-09 10:37:38 [scheduling-1] INFO  c.e.a.w.s.WatchallCollectorService - === 수집 시작 ===
+2025-07-09 10:37:38 [scheduling-1] INFO  c.e.a.w.api.WatchallApiClient - [TEST MODE] 스킵: 토큰 발급
+2025-07-09 10:37:39 [scheduling-1] INFO  c.e.a.w.api.WatchallApiClient - [TEST MODE] 예시 PerformanceResponse 반환
+2025-07-09 10:37:39 [scheduling-1] INFO  c.e.a.w.s.WatchallCollectorService - === 수집 완료 ===
+2025-07-09 10:37:39 [scheduling-1] INFO  c.e.a.w.scheduler.WatchallScheduler - [Scheduler] Data collection cycle completed
+2025-07-09 10:41:39 [kafka-producer-network-thread | watchall-collector-producer-1] INFO  o.apache.kafka.clients.NetworkClient - [Producer clientId=watchall-collector-producer-1] Node -1 disconnected.
+2025-07-09 10:42:39 [scheduling-1] INFO  c.e.a.w.scheduler.WatchallScheduler - [Scheduler] Starting data collection cycle
+2025-07-09 10:42:39 [scheduling-1] INFO  c.e.a.w.s.WatchallCollectorService - === 수집 시작 ===
+2025-07-09 10:42:39 [scheduling-1] INFO  c.e.a.w.api.WatchallApiClient - [TEST MODE] 스킵: 토큰 발급
+2025-07-09 10:42:39 [scheduling-1] INFO  c.e.a.w.api.WatchallApiClient - [TEST MODE] 예시 PerformanceResponse 반환
+2025-07-09 10:42:39 [scheduling-1] INFO  c.e.a.w.s.WatchallCollectorService - === 수집 완료 ===
+2025-07-09 10:42:39 [scheduling-1] INFO  c.e.a.w.scheduler.WatchallScheduler - [Scheduler] Data collection cycle completed
+2025-07-09 10:47:39 [scheduling-1] INFO  c.e.a.w.scheduler.WatchallScheduler - [Scheduler] Starting data collection cycle
+2025-07-09 10:47:39 [scheduling-1] INFO  c.e.a.w.s.WatchallCollectorService - === 수집 시작 ===
+2025-07-09 10:47:39 [scheduling-1] INFO  c.e.a.w.api.WatchallApiClient - [TEST MODE] 스킵: 토큰 발급
+2025-07-09 10:47:39 [scheduling-1] INFO  c.e.a.w.api.WatchallApiClient - [TEST MODE] 예시 PerformanceResponse 반환
+2025-07-09 10:47:39 [scheduling-1] INFO  c.e.a.w.s.WatchallCollectorService - === 수집 완료 ===
+2025-07-09 10:47:39 [scheduling-1] INFO  c.e.a.w.scheduler.WatchallScheduler - [Scheduler] Data collection cycle completed
+2025-07-09 10:51:39 [kafka-producer-network-thread | watchall-collector-producer-1] INFO  o.apache.kafka.clients.NetworkClient - [Producer clientId=watchall-collector-producer-1] Node -1 disconnected.
+2025-07-09 10:52:39 [scheduling-1] INFO  c.e.a.w.scheduler.WatchallScheduler - [Scheduler] Starting data collection cycle
+2025-07-09 10:52:39 [scheduling-1] INFO  c.e.a.w.s.WatchallCollectorService - === 수집 시작 ===
+2025-07-09 10:52:39 [scheduling-1] INFO  c.e.a.w.api.WatchallApiClient - [TEST MODE] 스킵: 토큰 발급
+2025-07-09 10:52:39 [scheduling-1] INFO  c.e.a.w.api.WatchallApiClient - [TEST MODE] 예시 PerformanceResponse 반환
+2025-07-09 10:52:39 [scheduling-1] INFO  c.e.a.w.s.WatchallCollectorService - === 수집 완료 ===
+2025-07-09 10:52:39 [scheduling-1] INFO  c.e.a.w.scheduler.WatchallScheduler - [Scheduler] Data collection cycle completed
+2025-07-09 10:57:39 [scheduling-1] INFO  c.e.a.w.scheduler.WatchallScheduler - [Scheduler] Starting data collection cycle
+2025-07-09 10:57:39 [scheduling-1] INFO  c.e.a.w.s.WatchallCollectorService - === 수집 시작 ===
+2025-07-09 10:57:39 [scheduling-1] INFO  c.e.a.w.api.WatchallApiClient - [TEST MODE] 스킵: 토큰 발급
+2025-07-09 10:57:39 [scheduling-1] INFO  c.e.a.w.api.WatchallApiClient - [TEST MODE] 예시 PerformanceResponse 반환
+2025-07-09 10:57:39 [scheduling-1] INFO  c.e.a.w.s.WatchallCollectorService - === 수집 완료 ===
+2025-07-09 10:57:39 [scheduling-1] INFO  c.e.a.w.scheduler.WatchallScheduler - [Scheduler] Data collection cycle completed
+2025-07-09 11:02:39 [scheduling-1] INFO  c.e.a.w.scheduler.WatchallScheduler - [Scheduler] Starting data collection cycle
+2025-07-09 11:02:39 [scheduling-1] INFO  c.e.a.w.s.WatchallCollectorService - === 수집 시작 ===
+2025-07-09 11:02:39 [scheduling-1] INFO  c.e.a.w.api.WatchallApiClient - [TEST MODE] 스킵: 토큰 발급
+2025-07-09 11:02:39 [scheduling-1] INFO  c.e.a.w.api.WatchallApiClient - [TEST MODE] 예시 PerformanceResponse 반환
+2025-07-09 11:02:39 [scheduling-1] INFO  c.e.a.w.s.WatchallCollectorService - === 수집 완료 ===
+2025-07-09 11:02:39 [scheduling-1] INFO  c.e.a.w.scheduler.WatchallScheduler - [Scheduler] Data collection cycle completed
+2025-07-09 11:07:39 [scheduling-1] INFO  c.e.a.w.scheduler.WatchallScheduler - [Scheduler] Starting data collection cycle
+2025-07-09 11:07:39 [scheduling-1] INFO  c.e.a.w.s.WatchallCollectorService - === 수집 시작 ===
+2025-07-09 11:07:39 [scheduling-1] INFO  c.e.a.w.api.WatchallApiClient - [TEST MODE] 스킵: 토큰 발급
+2025-07-09 11:07:39 [scheduling-1] INFO  c.e.a.w.api.WatchallApiClient - [TEST MODE] 예시 PerformanceResponse 반환
+2025-07-09 11:07:39 [scheduling-1] INFO  c.e.a.w.s.WatchallCollectorService - === 수집 완료 ===
+2025-07-09 11:07:39 [scheduling-1] INFO  c.e.a.w.scheduler.WatchallScheduler - [Scheduler] Data collection cycle completed
+2025-07-09 11:12:39 [scheduling-1] INFO  c.e.a.w.scheduler.WatchallScheduler - [Scheduler] Starting data collection cycle
+2025-07-09 11:12:39 [scheduling-1] INFO  c.e.a.w.s.WatchallCollectorService - === 수집 시작 ===
+2025-07-09 11:12:39 [scheduling-1] INFO  c.e.a.w.api.WatchallApiClient - [TEST MODE] 스킵: 토큰 발급
+2025-07-09 11:12:39 [scheduling-1] INFO  c.e.a.w.api.WatchallApiClient - [TEST MODE] 예시 PerformanceResponse 반환
+2025-07-09 11:12:39 [scheduling-1] INFO  c.e.a.w.s.WatchallCollectorService - === 수집 완료 ===
+2025-07-09 11:12:39 [scheduling-1] INFO  c.e.a.w.scheduler.WatchallScheduler - [Scheduler] Data collection cycle completed
+2025-07-09 11:17:39 [scheduling-1] INFO  c.e.a.w.scheduler.WatchallScheduler - [Scheduler] Starting data collection cycle
+2025-07-09 11:17:39 [scheduling-1] INFO  c.e.a.w.s.WatchallCollectorService - === 수집 시작 ===
+2025-07-09 11:17:39 [scheduling-1] INFO  c.e.a.w.api.WatchallApiClient - [TEST MODE] 스킵: 토큰 발급
+2025-07-09 11:17:39 [scheduling-1] INFO  c.e.a.w.api.WatchallApiClient - [TEST MODE] 예시 PerformanceResponse 반환
+2025-07-09 11:17:39 [scheduling-1] INFO  c.e.a.w.s.WatchallCollectorService - === 수집 완료 ===
+2025-07-09 11:17:39 [scheduling-1] INFO  c.e.a.w.scheduler.WatchallScheduler - [Scheduler] Data collection cycle completed
+2025-07-09 11:22:39 [scheduling-1] INFO  c.e.a.w.scheduler.WatchallScheduler - [Scheduler] Starting data collection cycle
+2025-07-09 11:22:39 [scheduling-1] INFO  c.e.a.w.s.WatchallCollectorService - === 수집 시작 ===
+2025-07-09 11:22:39 [scheduling-1] INFO  c.e.a.w.api.WatchallApiClient - [TEST MODE] 스킵: 토큰 발급
+2025-07-09 11:22:39 [scheduling-1] INFO  c.e.a.w.api.WatchallApiClient - [TEST MODE] 예시 PerformanceResponse 반환
+2025-07-09 11:22:39 [scheduling-1] INFO  c.e.a.w.s.WatchallCollectorService - === 수집 완료 ===
+2025-07-09 11:22:39 [scheduling-1] INFO  c.e.a.w.scheduler.WatchallScheduler - [Scheduler] Data collection cycle completed
+2025-07-09 11:27:39 [scheduling-1] INFO  c.e.a.w.scheduler.WatchallScheduler - [Scheduler] Starting data collection cycle
+2025-07-09 11:27:39 [scheduling-1] INFO  c.e.a.w.s.WatchallCollectorService - === 수집 시작 ===
+2025-07-09 11:27:39 [scheduling-1] INFO  c.e.a.w.api.WatchallApiClient - [TEST MODE] 스킵: 토큰 발급
+2025-07-09 11:27:39 [scheduling-1] INFO  c.e.a.w.api.WatchallApiClient - [TEST MODE] 예시 PerformanceResponse 반환
+2025-07-09 11:27:39 [scheduling-1] INFO  c.e.a.w.s.WatchallCollectorService - === 수집 완료 ===
+2025-07-09 11:27:39 [scheduling-1] INFO  c.e.a.w.scheduler.WatchallScheduler - [Scheduler] Data collection cycle completed
+2025-07-09 11:32:39 [scheduling-1] INFO  c.e.a.w.scheduler.WatchallScheduler - [Scheduler] Starting data collection cycle
+2025-07-09 11:32:39 [scheduling-1] INFO  c.e.a.w.s.WatchallCollectorService - === 수집 시작 ===
+2025-07-09 11:32:39 [scheduling-1] INFO  c.e.a.w.api.WatchallApiClient - [TEST MODE] 스킵: 토큰 발급
+2025-07-09 11:32:44 [scheduling-1] ERROR c.e.a.w.s.ResourceMetadataServiceImpl - [ResourceMetadata] HTTP 호출 실패: http://192.168.101.162:8080/inventory/resources/logical-groups/resources?filters=&groupId=0&viewMode=all
+org.springframework.web.client.ResourceAccessException: I/O error on GET request for "http://192.168.101.162:8080/inventory/resources/logical-groups/resources": Connect timed out
+	at org.springframework.web.client.RestTemplate.createResourceAccessException(RestTemplate.java:926)
+	at org.springframework.web.client.RestTemplate.doExecute(RestTemplate.java:906)
+	at org.springframework.web.client.RestTemplate.execute(RestTemplate.java:801)
+	at org.springframework.web.client.RestTemplate.exchange(RestTemplate.java:683)
+	at com.expressway.app.watchallcollector.service.ResourceMetadataServiceImpl.mapObjIdToMeta(ResourceMetadataServiceImpl.java:46)
+	at com.expressway.app.watchallcollector.service.WatchallCollectorService.collectAndSend(WatchallCollectorService.java:64)
+	at com.expressway.app.watchallcollector.scheduler.WatchallScheduler.scheduleCollect(WatchallScheduler.java:32)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:568)
+	at org.springframework.scheduling.support.ScheduledMethodRunnable.runInternal(ScheduledMethodRunnable.java:130)
+	at org.springframework.scheduling.support.ScheduledMethodRunnable.lambda$run$2(ScheduledMethodRunnable.java:124)
+	at io.micrometer.observation.Observation.observe(Observation.java:498)
+	at org.springframework.scheduling.support.ScheduledMethodRunnable.run(ScheduledMethodRunnable.java:124)
+	at org.springframework.scheduling.config.Task$OutcomeTrackingRunnable.run(Task.java:85)
+	at org.springframework.scheduling.support.DelegatingErrorHandlingRunnable.run(DelegatingErrorHandlingRunnable.java:54)
+	at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:539)
+	at java.base/java.util.concurrent.FutureTask.runAndReset(FutureTask.java:305)
+	at java.base/java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.run(ScheduledThreadPoolExecutor.java:305)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)
+	at java.base/java.lang.Thread.run(Thread.java:840)
+Caused by: java.net.SocketTimeoutException: Connect timed out
+	at java.base/sun.nio.ch.NioSocketImpl.timedFinishConnect(NioSocketImpl.java:551)
+	at java.base/sun.nio.ch.NioSocketImpl.connect(NioSocketImpl.java:602)
+	at java.base/java.net.Socket.connect(Socket.java:633)
+	at java.base/sun.net.NetworkClient.doConnect(NetworkClient.java:178)
+	at java.base/sun.net.www.http.HttpClient.openServer(HttpClient.java:533)
+	at java.base/sun.net.www.http.HttpClient.openServer(HttpClient.java:638)
+	at java.base/sun.net.www.http.HttpClient.<init>(HttpClient.java:281)
+	at java.base/sun.net.www.http.HttpClient.New(HttpClient.java:386)
+	at java.base/sun.net.www.http.HttpClient.New(HttpClient.java:408)
+	at java.base/sun.net.www.protocol.http.HttpURLConnection.getNewHttpClient(HttpURLConnection.java:1309)
+	at java.base/sun.net.www.protocol.http.HttpURLConnection.plainConnect0(HttpURLConnection.java:1242)
+	at java.base/sun.net.www.protocol.http.HttpURLConnection.plainConnect(HttpURLConnection.java:1128)
+	at java.base/sun.net.www.protocol.http.HttpURLConnection.connect(HttpURLConnection.java:1057)
+	at org.springframework.http.client.SimpleClientHttpRequest.executeInternal(SimpleClientHttpRequest.java:79)
+	at org.springframework.http.client.AbstractStreamingClientHttpRequest.executeInternal(AbstractStreamingClientHttpRequest.java:71)
+	at org.springframework.http.client.AbstractClientHttpRequest.execute(AbstractClientHttpRequest.java:81)
+	at org.springframework.web.client.RestTemplate.doExecute(RestTemplate.java:900)
+	... 21 common frames omitted
+2025-07-09 11:32:44 [scheduling-1] WARN  c.e.a.w.s.WatchallCollectorService - 장비 메타정보 없음 → 수집 중단
+2025-07-09 11:32:44 [scheduling-1] INFO  c.e.a.w.scheduler.WatchallScheduler - [Scheduler] Data collection cycle completed
+2025-07-09 11:37:44 [scheduling-1] INFO  c.e.a.w.scheduler.WatchallScheduler - [Scheduler] Starting data collection cycle
+2025-07-09 11:37:44 [scheduling-1] INFO  c.e.a.w.s.WatchallCollectorService - === 수집 시작 ===
+2025-07-09 11:37:44 [scheduling-1] INFO  c.e.a.w.api.WatchallApiClient - [TEST MODE] 스킵: 토큰 발급
+2025-07-09 11:37:45 [scheduling-1] INFO  c.e.a.w.api.WatchallApiClient - [TEST MODE] 예시 PerformanceResponse 반환
+2025-07-09 11:37:45 [scheduling-1] INFO  c.e.a.w.s.WatchallCollectorService - === 수집 완료 ===
+2025-07-09 11:37:45 [scheduling-1] INFO  c.e.a.w.scheduler.WatchallScheduler - [Scheduler] Data collection cycle completed
+2025-07-09 11:42:45 [scheduling-1] INFO  c.e.a.w.scheduler.WatchallScheduler - [Scheduler] Starting data collection cycle
+2025-07-09 11:42:45 [scheduling-1] INFO  c.e.a.w.s.WatchallCollectorService - === 수집 시작 ===
+2025-07-09 11:42:45 [scheduling-1] INFO  c.e.a.w.api.WatchallApiClient - [TEST MODE] 스킵: 토큰 발급
+2025-07-09 11:42:45 [scheduling-1] INFO  c.e.a.w.api.WatchallApiClient - [TEST MODE] 예시 PerformanceResponse 반환
+2025-07-09 11:42:45 [scheduling-1] INFO  c.e.a.w.s.WatchallCollectorService - === 수집 완료 ===
+2025-07-09 11:42:45 [scheduling-1] INFO  c.e.a.w.scheduler.WatchallScheduler - [Scheduler] Data collection cycle completed
+2025-07-09 11:47:45 [scheduling-1] INFO  c.e.a.w.scheduler.WatchallScheduler - [Scheduler] Starting data collection cycle
+2025-07-09 11:47:45 [scheduling-1] INFO  c.e.a.w.s.WatchallCollectorService - === 수집 시작 ===
+2025-07-09 11:47:45 [scheduling-1] INFO  c.e.a.w.api.WatchallApiClient - [TEST MODE] 스킵: 토큰 발급
+2025-07-09 11:47:45 [scheduling-1] INFO  c.e.a.w.api.WatchallApiClient - [TEST MODE] 예시 PerformanceResponse 반환
+2025-07-09 11:47:45 [scheduling-1] INFO  c.e.a.w.s.WatchallCollectorService - === 수집 완료 ===
+2025-07-09 11:47:45 [scheduling-1] INFO  c.e.a.w.scheduler.WatchallScheduler - [Scheduler] Data collection cycle completed
+2025-07-09 11:52:45 [scheduling-1] INFO  c.e.a.w.scheduler.WatchallScheduler - [Scheduler] Starting data collection cycle
+2025-07-09 11:52:45 [scheduling-1] INFO  c.e.a.w.s.WatchallCollectorService - === 수집 시작 ===
+2025-07-09 11:52:45 [scheduling-1] INFO  c.e.a.w.api.WatchallApiClient - [TEST MODE] 스킵: 토큰 발급
+2025-07-09 11:52:45 [scheduling-1] INFO  c.e.a.w.api.WatchallApiClient - [TEST MODE] 예시 PerformanceResponse 반환
+2025-07-09 11:52:45 [scheduling-1] INFO  c.e.a.w.s.WatchallCollectorService - === 수집 완료 ===
+2025-07-09 11:52:45 [scheduling-1] INFO  c.e.a.w.scheduler.WatchallScheduler - [Scheduler] Data collection cycle completed
+2025-07-09 11:57:45 [scheduling-1] INFO  c.e.a.w.scheduler.WatchallScheduler - [Scheduler] Starting data collection cycle
+2025-07-09 11:57:45 [scheduling-1] INFO  c.e.a.w.s.WatchallCollectorService - === 수집 시작 ===
+2025-07-09 11:57:45 [scheduling-1] INFO  c.e.a.w.api.WatchallApiClient - [TEST MODE] 스킵: 토큰 발급
+2025-07-09 11:57:45 [scheduling-1] INFO  c.e.a.w.api.WatchallApiClient - [TEST MODE] 예시 PerformanceResponse 반환
+2025-07-09 11:57:45 [scheduling-1] INFO  c.e.a.w.s.WatchallCollectorService - === 수집 완료 ===
+2025-07-09 11:57:45 [scheduling-1] INFO  c.e.a.w.scheduler.WatchallScheduler - [Scheduler] Data collection cycle completed
+2025-07-09 12:02:45 [scheduling-1] INFO  c.e.a.w.scheduler.WatchallScheduler - [Scheduler] Starting data collection cycle
+2025-07-09 12:02:45 [scheduling-1] INFO  c.e.a.w.s.WatchallCollectorService - === 수집 시작 ===
+2025-07-09 12:02:45 [scheduling-1] INFO  c.e.a.w.api.WatchallApiClient - [TEST MODE] 스킵: 토큰 발급
+2025-07-09 12:02:45 [scheduling-1] INFO  c.e.a.w.api.WatchallApiClient - [TEST MODE] 예시 PerformanceResponse 반환
+2025-07-09 12:02:45 [scheduling-1] INFO  c.e.a.w.s.WatchallCollectorService - === 수집 완료 ===
+2025-07-09 12:02:45 [scheduling-1] INFO  c.e.a.w.scheduler.WatchallScheduler - [Scheduler] Data collection cycle completed
+2025-07-09 12:07:45 [scheduling-1] INFO  c.e.a.w.scheduler.WatchallScheduler - [Scheduler] Starting data collection cycle
+2025-07-09 12:07:45 [scheduling-1] INFO  c.e.a.w.s.WatchallCollectorService - === 수집 시작 ===
+2025-07-09 12:07:45 [scheduling-1] INFO  c.e.a.w.api.WatchallApiClient - [TEST MODE] 스킵: 토큰 발급
+2025-07-09 12:07:45 [scheduling-1] INFO  c.e.a.w.api.WatchallApiClient - [TEST MODE] 예시 PerformanceResponse 반환
+2025-07-09 12:07:45 [scheduling-1] INFO  c.e.a.w.s.WatchallCollectorService - === 수집 완료 ===
+2025-07-09 12:07:45 [scheduling-1] INFO  c.e.a.w.scheduler.WatchallScheduler - [Scheduler] Data collection cycle completed
+2025-07-09 12:12:45 [scheduling-1] INFO  c.e.a.w.scheduler.WatchallScheduler - [Scheduler] Starting data collection cycle
+2025-07-09 12:12:45 [scheduling-1] INFO  c.e.a.w.s.WatchallCollectorService - === 수집 시작 ===
+2025-07-09 12:12:45 [scheduling-1] INFO  c.e.a.w.api.WatchallApiClient - [TEST MODE] 스킵: 토큰 발급
+2025-07-09 12:12:45 [scheduling-1] INFO  c.e.a.w.api.WatchallApiClient - [TEST MODE] 예시 PerformanceResponse 반환
+2025-07-09 12:12:45 [scheduling-1] INFO  c.e.a.w.s.WatchallCollectorService - === 수집 완료 ===
+2025-07-09 12:12:45 [scheduling-1] INFO  c.e.a.w.scheduler.WatchallScheduler - [Scheduler] Data collection cycle completed
+2025-07-09 12:17:45 [scheduling-1] INFO  c.e.a.w.scheduler.WatchallScheduler - [Scheduler] Starting data collection cycle
+2025-07-09 12:17:45 [scheduling-1] INFO  c.e.a.w.s.WatchallCollectorService - === 수집 시작 ===
+2025-07-09 12:17:45 [scheduling-1] INFO  c.e.a.w.api.WatchallApiClient - [TEST MODE] 스킵: 토큰 발급
+2025-07-09 12:17:45 [scheduling-1] INFO  c.e.a.w.api.WatchallApiClient - [TEST MODE] 예시 PerformanceResponse 반환
+2025-07-09 12:17:45 [scheduling-1] INFO  c.e.a.w.s.WatchallCollectorService - === 수집 완료 ===
+2025-07-09 12:17:45 [scheduling-1] INFO  c.e.a.w.scheduler.WatchallScheduler - [Scheduler] Data collection cycle completed
+2025-07-09 12:22:45 [scheduling-1] INFO  c.e.a.w.scheduler.WatchallScheduler - [Scheduler] Starting data collection cycle
+2025-07-09 12:22:45 [scheduling-1] INFO  c.e.a.w.s.WatchallCollectorService - === 수집 시작 ===
+2025-07-09 12:22:45 [scheduling-1] INFO  c.e.a.w.api.WatchallApiClient - [TEST MODE] 스킵: 토큰 발급
+2025-07-09 12:22:45 [scheduling-1] INFO  c.e.a.w.api.WatchallApiClient - [TEST MODE] 예시 PerformanceResponse 반환
+2025-07-09 12:22:45 [scheduling-1] INFO  c.e.a.w.s.WatchallCollectorService - === 수집 완료 ===
+2025-07-09 12:22:45 [scheduling-1] INFO  c.e.a.w.scheduler.WatchallScheduler - [Scheduler] Data collection cycle completed
+2025-07-09 12:27:45 [scheduling-1] INFO  c.e.a.w.scheduler.WatchallScheduler - [Scheduler] Starting data collection cycle
+2025-07-09 12:27:45 [scheduling-1] INFO  c.e.a.w.s.WatchallCollectorService - === 수집 시작 ===
+2025-07-09 12:27:45 [scheduling-1] INFO  c.e.a.w.api.WatchallApiClient - [TEST MODE] 스킵: 토큰 발급
+2025-07-09 12:27:45 [scheduling-1] INFO  c.e.a.w.api.WatchallApiClient - [TEST MODE] 예시 PerformanceResponse 반환
+2025-07-09 12:27:45 [scheduling-1] INFO  c.e.a.w.s.WatchallCollectorService - === 수집 완료 ===
+2025-07-09 12:27:45 [scheduling-1] INFO  c.e.a.w.scheduler.WatchallScheduler - [Scheduler] Data collection cycle completed
+2025-07-09 12:32:46 [scheduling-1] INFO  c.e.a.w.scheduler.WatchallScheduler - [Scheduler] Starting data collection cycle
+2025-07-09 12:32:46 [scheduling-1] INFO  c.e.a.w.s.WatchallCollectorService - === 수집 시작 ===
+2025-07-09 12:32:46 [scheduling-1] INFO  c.e.a.w.api.WatchallApiClient - [TEST MODE] 스킵: 토큰 발급
+2025-07-09 12:32:46 [scheduling-1] INFO  c.e.a.w.api.WatchallApiClient - [TEST MODE] 예시 PerformanceResponse 반환
+2025-07-09 12:32:46 [scheduling-1] INFO  c.e.a.w.s.WatchallCollectorService - === 수집 완료 ===
+2025-07-09 12:32:46 [scheduling-1] INFO  c.e.a.w.scheduler.WatchallScheduler - [Scheduler] Data collection cycle completed
+2025-07-09 12:37:46 [scheduling-1] INFO  c.e.a.w.scheduler.WatchallScheduler - [Scheduler] Starting data collection cycle
+2025-07-09 12:37:46 [scheduling-1] INFO  c.e.a.w.s.WatchallCollectorService - === 수집 시작 ===
+2025-07-09 12:37:46 [scheduling-1] INFO  c.e.a.w.api.WatchallApiClient - [TEST MODE] 스킵: 토큰 발급
+2025-07-09 12:37:46 [scheduling-1] INFO  c.e.a.w.api.WatchallApiClient - [TEST MODE] 예시 PerformanceResponse 반환
+2025-07-09 12:37:46 [scheduling-1] INFO  c.e.a.w.s.WatchallCollectorService - === 수집 완료 ===
+2025-07-09 12:37:46 [scheduling-1] INFO  c.e.a.w.scheduler.WatchallScheduler - [Scheduler] Data collection cycle completed
+2025-07-09 12:42:46 [scheduling-1] INFO  c.e.a.w.scheduler.WatchallScheduler - [Scheduler] Starting data collection cycle
+2025-07-09 12:42:46 [scheduling-1] INFO  c.e.a.w.s.WatchallCollectorService - === 수집 시작 ===
+2025-07-09 12:42:46 [scheduling-1] INFO  c.e.a.w.api.WatchallApiClient - [TEST MODE] 스킵: 토큰 발급
+2025-07-09 12:42:46 [scheduling-1] INFO  c.e.a.w.api.WatchallApiClient - [TEST MODE] 예시 PerformanceResponse 반환
+2025-07-09 12:42:46 [scheduling-1] INFO  c.e.a.w.s.WatchallCollectorService - === 수집 완료 ===
+2025-07-09 12:42:46 [scheduling-1] INFO  c.e.a.w.scheduler.WatchallScheduler - [Scheduler] Data collection cycle completed
+2025-07-09 12:47:46 [scheduling-1] INFO  c.e.a.w.scheduler.WatchallScheduler - [Scheduler] Starting data collection cycle
+2025-07-09 12:47:46 [scheduling-1] INFO  c.e.a.w.s.WatchallCollectorService - === 수집 시작 ===
+2025-07-09 12:47:46 [scheduling-1] INFO  c.e.a.w.api.WatchallApiClient - [TEST MODE] 스킵: 토큰 발급
+2025-07-09 12:47:46 [scheduling-1] INFO  c.e.a.w.api.WatchallApiClient - [TEST MODE] 예시 PerformanceResponse 반환
+2025-07-09 12:47:46 [scheduling-1] INFO  c.e.a.w.s.WatchallCollectorService - === 수집 완료 ===
+2025-07-09 12:47:46 [scheduling-1] INFO  c.e.a.w.scheduler.WatchallScheduler - [Scheduler] Data collection cycle completed
+2025-07-09 12:52:46 [scheduling-1] INFO  c.e.a.w.scheduler.WatchallScheduler - [Scheduler] Starting data collection cycle
+2025-07-09 12:52:46 [scheduling-1] INFO  c.e.a.w.s.WatchallCollectorService - === 수집 시작 ===
+2025-07-09 12:52:46 [scheduling-1] INFO  c.e.a.w.api.WatchallApiClient - [TEST MODE] 스킵: 토큰 발급
+2025-07-09 12:52:46 [scheduling-1] INFO  c.e.a.w.api.WatchallApiClient - [TEST MODE] 예시 PerformanceResponse 반환
+2025-07-09 12:52:46 [scheduling-1] INFO  c.e.a.w.s.WatchallCollectorService - === 수집 완료 ===
+2025-07-09 12:52:46 [scheduling-1] INFO  c.e.a.w.scheduler.WatchallScheduler - [Scheduler] Data collection cycle completed
+2025-07-09 12:57:46 [scheduling-1] INFO  c.e.a.w.scheduler.WatchallScheduler - [Scheduler] Starting data collection cycle
+2025-07-09 12:57:46 [scheduling-1] INFO  c.e.a.w.s.WatchallCollectorService - === 수집 시작 ===
+2025-07-09 12:57:46 [scheduling-1] INFO  c.e.a.w.api.WatchallApiClient - [TEST MODE] 스킵: 토큰 발급
+2025-07-09 12:57:46 [scheduling-1] INFO  c.e.a.w.api.WatchallApiClient - [TEST MODE] 예시 PerformanceResponse 반환
+2025-07-09 12:57:46 [scheduling-1] INFO  c.e.a.w.s.WatchallCollectorService - === 수집 완료 ===
+2025-07-09 12:57:46 [scheduling-1] INFO  c.e.a.w.scheduler.WatchallScheduler - [Scheduler] Data collection cycle completed
+2025-07-09 13:02:46 [scheduling-1] INFO  c.e.a.w.scheduler.WatchallScheduler - [Scheduler] Starting data collection cycle
+2025-07-09 13:02:46 [scheduling-1] INFO  c.e.a.w.s.WatchallCollectorService - === 수집 시작 ===
+2025-07-09 13:02:46 [scheduling-1] INFO  c.e.a.w.api.WatchallApiClient - [TEST MODE] 스킵: 토큰 발급
+2025-07-09 13:02:46 [scheduling-1] INFO  c.e.a.w.api.WatchallApiClient - [TEST MODE] 예시 PerformanceResponse 반환
+2025-07-09 13:02:46 [scheduling-1] INFO  c.e.a.w.s.WatchallCollectorService - === 수집 완료 ===
+2025-07-09 13:02:46 [scheduling-1] INFO  c.e.a.w.scheduler.WatchallScheduler - [Scheduler] Data collection cycle completed
+2025-07-09 13:07:46 [scheduling-1] INFO  c.e.a.w.scheduler.WatchallScheduler - [Scheduler] Starting data collection cycle
+2025-07-09 13:07:46 [scheduling-1] INFO  c.e.a.w.s.WatchallCollectorService - === 수집 시작 ===
+2025-07-09 13:07:46 [scheduling-1] INFO  c.e.a.w.api.WatchallApiClient - [TEST MODE] 스킵: 토큰 발급
+2025-07-09 13:07:47 [scheduling-1] INFO  c.e.a.w.api.WatchallApiClient - [TEST MODE] 예시 PerformanceResponse 반환
+2025-07-09 13:07:47 [scheduling-1] INFO  c.e.a.w.s.WatchallCollectorService - === 수집 완료 ===
+2025-07-09 13:07:47 [scheduling-1] INFO  c.e.a.w.scheduler.WatchallScheduler - [Scheduler] Data collection cycle completed
+2025-07-09 13:12:47 [scheduling-1] INFO  c.e.a.w.scheduler.WatchallScheduler - [Scheduler] Starting data collection cycle
+2025-07-09 13:12:47 [scheduling-1] INFO  c.e.a.w.s.WatchallCollectorService - === 수집 시작 ===
+2025-07-09 13:12:47 [scheduling-1] INFO  c.e.a.w.api.WatchallApiClient - [TEST MODE] 스킵: 토큰 발급
+2025-07-09 13:12:47 [scheduling-1] INFO  c.e.a.w.api.WatchallApiClient - [TEST MODE] 예시 PerformanceResponse 반환
+2025-07-09 13:12:47 [scheduling-1] INFO  c.e.a.w.s.WatchallCollectorService - === 수집 완료 ===
+2025-07-09 13:12:47 [scheduling-1] INFO  c.e.a.w.scheduler.WatchallScheduler - [Scheduler] Data collection cycle completed
+2025-07-09 13:17:47 [scheduling-1] INFO  c.e.a.w.scheduler.WatchallScheduler - [Scheduler] Starting data collection cycle
+2025-07-09 13:17:47 [scheduling-1] INFO  c.e.a.w.s.WatchallCollectorService - === 수집 시작 ===
+2025-07-09 13:17:47 [scheduling-1] INFO  c.e.a.w.api.WatchallApiClient - [TEST MODE] 스킵: 토큰 발급
+2025-07-09 13:17:47 [scheduling-1] INFO  c.e.a.w.api.WatchallApiClient - [TEST MODE] 예시 PerformanceResponse 반환
+2025-07-09 13:17:47 [scheduling-1] INFO  c.e.a.w.s.WatchallCollectorService - === 수집 완료 ===
+2025-07-09 13:17:47 [scheduling-1] INFO  c.e.a.w.scheduler.WatchallScheduler - [Scheduler] Data collection cycle completed
+2025-07-09 13:22:47 [scheduling-1] INFO  c.e.a.w.scheduler.WatchallScheduler - [Scheduler] Starting data collection cycle
+2025-07-09 13:22:47 [scheduling-1] INFO  c.e.a.w.s.WatchallCollectorService - === 수집 시작 ===
+2025-07-09 13:22:47 [scheduling-1] INFO  c.e.a.w.api.WatchallApiClient - [TEST MODE] 스킵: 토큰 발급
+2025-07-09 13:22:47 [scheduling-1] INFO  c.e.a.w.api.WatchallApiClient - [TEST MODE] 예시 PerformanceResponse 반환
+2025-07-09 13:22:47 [scheduling-1] INFO  c.e.a.w.s.WatchallCollectorService - === 수집 완료 ===
+2025-07-09 13:22:47 [scheduling-1] INFO  c.e.a.w.scheduler.WatchallScheduler - [Scheduler] Data collection cycle completed
+2025-07-09 13:27:47 [scheduling-1] INFO  c.e.a.w.scheduler.WatchallScheduler - [Scheduler] Starting data collection cycle
+2025-07-09 13:27:47 [scheduling-1] INFO  c.e.a.w.s.WatchallCollectorService - === 수집 시작 ===
+2025-07-09 13:27:47 [scheduling-1] INFO  c.e.a.w.api.WatchallApiClient - [TEST MODE] 스킵: 토큰 발급
+2025-07-09 13:27:47 [scheduling-1] INFO  c.e.a.w.api.WatchallApiClient - [TEST MODE] 예시 PerformanceResponse 반환
+2025-07-09 13:27:47 [scheduling-1] INFO  c.e.a.w.s.WatchallCollectorService - === 수집 완료 ===
+2025-07-09 13:27:47 [scheduling-1] INFO  c.e.a.w.scheduler.WatchallScheduler - [Scheduler] Data collection cycle completed
+2025-07-09 13:32:47 [scheduling-1] INFO  c.e.a.w.scheduler.WatchallScheduler - [Scheduler] Starting data collection cycle
+2025-07-09 13:32:47 [scheduling-1] INFO  c.e.a.w.s.WatchallCollectorService - === 수집 시작 ===
+2025-07-09 13:32:47 [scheduling-1] INFO  c.e.a.w.api.WatchallApiClient - [TEST MODE] 스킵: 토큰 발급
+2025-07-09 13:32:47 [scheduling-1] INFO  c.e.a.w.api.WatchallApiClient - [TEST MODE] 예시 PerformanceResponse 반환
+2025-07-09 13:32:47 [scheduling-1] INFO  c.e.a.w.s.WatchallCollectorService - === 수집 완료 ===
+2025-07-09 13:32:47 [scheduling-1] INFO  c.e.a.w.scheduler.WatchallScheduler - [Scheduler] Data collection cycle completed
+2025-07-09 13:37:47 [scheduling-1] INFO  c.e.a.w.scheduler.WatchallScheduler - [Scheduler] Starting data collection cycle
+2025-07-09 13:37:47 [scheduling-1] INFO  c.e.a.w.s.WatchallCollectorService - === 수집 시작 ===
+2025-07-09 13:37:47 [scheduling-1] INFO  c.e.a.w.api.WatchallApiClient - [TEST MODE] 스킵: 토큰 발급
+2025-07-09 13:37:47 [scheduling-1] INFO  c.e.a.w.api.WatchallApiClient - [TEST MODE] 예시 PerformanceResponse 반환
+2025-07-09 13:37:47 [scheduling-1] INFO  c.e.a.w.s.WatchallCollectorService - === 수집 완료 ===
+2025-07-09 13:37:47 [scheduling-1] INFO  c.e.a.w.scheduler.WatchallScheduler - [Scheduler] Data collection cycle completed
+2025-07-09 13:42:47 [scheduling-1] INFO  c.e.a.w.scheduler.WatchallScheduler - [Scheduler] Starting data collection cycle
+2025-07-09 13:42:47 [scheduling-1] INFO  c.e.a.w.s.WatchallCollectorService - === 수집 시작 ===
+2025-07-09 13:42:47 [scheduling-1] INFO  c.e.a.w.api.WatchallApiClient - [TEST MODE] 스킵: 토큰 발급
+2025-07-09 13:42:47 [scheduling-1] INFO  c.e.a.w.api.WatchallApiClient - [TEST MODE] 예시 PerformanceResponse 반환
+2025-07-09 13:42:47 [scheduling-1] INFO  c.e.a.w.s.WatchallCollectorService - === 수집 완료 ===
+2025-07-09 13:42:47 [scheduling-1] INFO  c.e.a.w.scheduler.WatchallScheduler - [Scheduler] Data collection cycle completed
+2025-07-09 13:47:47 [scheduling-1] INFO  c.e.a.w.scheduler.WatchallScheduler - [Scheduler] Starting data collection cycle
+2025-07-09 13:47:47 [scheduling-1] INFO  c.e.a.w.s.WatchallCollectorService - === 수집 시작 ===
+2025-07-09 13:47:47 [scheduling-1] INFO  c.e.a.w.api.WatchallApiClient - [TEST MODE] 스킵: 토큰 발급
+2025-07-09 13:47:47 [scheduling-1] INFO  c.e.a.w.api.WatchallApiClient - [TEST MODE] 예시 PerformanceResponse 반환
+2025-07-09 13:47:47 [scheduling-1] INFO  c.e.a.w.s.WatchallCollectorService - === 수집 완료 ===
+2025-07-09 13:47:47 [scheduling-1] INFO  c.e.a.w.scheduler.WatchallScheduler - [Scheduler] Data collection cycle completed
+2025-07-09 13:52:47 [scheduling-1] INFO  c.e.a.w.scheduler.WatchallScheduler - [Scheduler] Starting data collection cycle
+2025-07-09 13:52:47 [scheduling-1] INFO  c.e.a.w.s.WatchallCollectorService - === 수집 시작 ===
+2025-07-09 13:52:47 [scheduling-1] INFO  c.e.a.w.api.WatchallApiClient - [TEST MODE] 스킵: 토큰 발급
+2025-07-09 13:52:47 [scheduling-1] INFO  c.e.a.w.api.WatchallApiClient - [TEST MODE] 예시 PerformanceResponse 반환
+2025-07-09 13:52:47 [scheduling-1] INFO  c.e.a.w.s.WatchallCollectorService - === 수집 완료 ===
+2025-07-09 13:52:47 [scheduling-1] INFO  c.e.a.w.scheduler.WatchallScheduler - [Scheduler] Data collection cycle completed
+2025-07-09 13:57:47 [scheduling-1] INFO  c.e.a.w.scheduler.WatchallScheduler - [Scheduler] Starting data collection cycle
+2025-07-09 13:57:47 [scheduling-1] INFO  c.e.a.w.s.WatchallCollectorService - === 수집 시작 ===
+2025-07-09 13:57:47 [scheduling-1] INFO  c.e.a.w.api.WatchallApiClient - [TEST MODE] 스킵: 토큰 발급
+2025-07-09 13:57:47 [scheduling-1] INFO  c.e.a.w.api.WatchallApiClient - [TEST MODE] 예시 PerformanceResponse 반환
+2025-07-09 13:57:47 [scheduling-1] INFO  c.e.a.w.s.WatchallCollectorService - === 수집 완료 ===
+2025-07-09 13:57:47 [scheduling-1] INFO  c.e.a.w.scheduler.WatchallScheduler - [Scheduler] Data collection cycle completed
+2025-07-09 14:02:47 [scheduling-1] INFO  c.e.a.w.scheduler.WatchallScheduler - [Scheduler] Starting data collection cycle
+2025-07-09 14:02:47 [scheduling-1] INFO  c.e.a.w.s.WatchallCollectorService - === 수집 시작 ===
+2025-07-09 14:02:47 [scheduling-1] INFO  c.e.a.w.api.WatchallApiClient - [TEST MODE] 스킵: 토큰 발급
+2025-07-09 14:02:48 [scheduling-1] INFO  c.e.a.w.api.WatchallApiClient - [TEST MODE] 예시 PerformanceResponse 반환
+2025-07-09 14:02:48 [scheduling-1] INFO  c.e.a.w.s.WatchallCollectorService - === 수집 완료 ===
+2025-07-09 14:02:48 [scheduling-1] INFO  c.e.a.w.scheduler.WatchallScheduler - [Scheduler] Data collection cycle completed
+2025-07-09 14:07:48 [scheduling-1] INFO  c.e.a.w.scheduler.WatchallScheduler - [Scheduler] Starting data collection cycle
+2025-07-09 14:07:48 [scheduling-1] INFO  c.e.a.w.s.WatchallCollectorService - === 수집 시작 ===
+2025-07-09 14:07:48 [scheduling-1] INFO  c.e.a.w.api.WatchallApiClient - [TEST MODE] 스킵: 토큰 발급
+2025-07-09 14:07:48 [scheduling-1] INFO  c.e.a.w.api.WatchallApiClient - [TEST MODE] 예시 PerformanceResponse 반환
+2025-07-09 14:07:48 [scheduling-1] INFO  c.e.a.w.s.WatchallCollectorService - === 수집 완료 ===
+2025-07-09 14:07:48 [scheduling-1] INFO  c.e.a.w.scheduler.WatchallScheduler - [Scheduler] Data collection cycle completed
+2025-07-09 14:12:48 [scheduling-1] INFO  c.e.a.w.scheduler.WatchallScheduler - [Scheduler] Starting data collection cycle
+2025-07-09 14:12:48 [scheduling-1] INFO  c.e.a.w.s.WatchallCollectorService - === 수집 시작 ===
+2025-07-09 14:12:48 [scheduling-1] INFO  c.e.a.w.api.WatchallApiClient - [TEST MODE] 스킵: 토큰 발급
+2025-07-09 14:12:48 [scheduling-1] INFO  c.e.a.w.api.WatchallApiClient - [TEST MODE] 예시 PerformanceResponse 반환
+2025-07-09 14:12:48 [scheduling-1] INFO  c.e.a.w.s.WatchallCollectorService - === 수집 완료 ===
+2025-07-09 14:12:48 [scheduling-1] INFO  c.e.a.w.scheduler.WatchallScheduler - [Scheduler] Data collection cycle completed
+2025-07-09 14:17:48 [scheduling-1] INFO  c.e.a.w.scheduler.WatchallScheduler - [Scheduler] Starting data collection cycle
+2025-07-09 14:17:48 [scheduling-1] INFO  c.e.a.w.s.WatchallCollectorService - === 수집 시작 ===
+2025-07-09 14:17:48 [scheduling-1] INFO  c.e.a.w.api.WatchallApiClient - [TEST MODE] 스킵: 토큰 발급
+2025-07-09 14:17:48 [scheduling-1] INFO  c.e.a.w.api.WatchallApiClient - [TEST MODE] 예시 PerformanceResponse 반환
+2025-07-09 14:17:48 [scheduling-1] INFO  c.e.a.w.s.WatchallCollectorService - === 수집 완료 ===
+2025-07-09 14:17:48 [scheduling-1] INFO  c.e.a.w.scheduler.WatchallScheduler - [Scheduler] Data collection cycle completed
+2025-07-09 14:21:00 [SpringApplicationShutdownHook] INFO  o.s.b.w.e.tomcat.GracefulShutdown - Commencing graceful shutdown. Waiting for active requests to complete
+2025-07-09 14:21:00 [tomcat-shutdown] INFO  o.s.b.w.e.tomcat.GracefulShutdown - Graceful shutdown complete
+2025-07-09 14:21:00 [SpringApplicationShutdownHook] INFO  o.a.k.clients.producer.KafkaProducer - [Producer clientId=watchall-collector-producer-1] Closing the Kafka producer with timeoutMillis = 30000 ms.
+2025-07-09 14:21:00 [SpringApplicationShutdownHook] INFO  o.a.kafka.common.metrics.Metrics - Metrics scheduler closed
+2025-07-09 14:21:00 [SpringApplicationShutdownHook] INFO  o.a.kafka.common.metrics.Metrics - Closing reporter org.apache.kafka.common.metrics.JmxReporter
+2025-07-09 14:21:00 [SpringApplicationShutdownHook] INFO  o.a.kafka.common.metrics.Metrics - Closing reporter org.apache.kafka.common.telemetry.internals.ClientTelemetryReporter
+2025-07-09 14:21:00 [SpringApplicationShutdownHook] INFO  o.a.kafka.common.metrics.Metrics - Metrics reporters closed
+2025-07-09 14:21:00 [SpringApplicationShutdownHook] INFO  o.a.kafka.common.utils.AppInfoParser - App info kafka.producer for watchall-collector-producer-1 unregistered

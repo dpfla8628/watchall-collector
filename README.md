@@ -1,0 +1,451 @@
+# WatchAll Collector
+
+외부 인프라 관제 시스템인 **WatchAll**로부터 성능 데이터를 수집하여
+내부 Kafka로 전송하는 **전용 수집기 애플리케이션**입니다.
+수집된 데이터는 Spark 기반의 `DatapreProcessor-numeric` 애플리케이션이 소비되어
+인프라 대시보드에 표시됩니다.
+
+---
+
+## 📌 주요 기능
+
+1. **WatchAll OpenAPI 기반 성능 조회**
+
+   - 토큰 발급 (`/api/token/get-token`)
+   - 성능 조회 (`/api/performance/get-device-operation`)
+
+2. **장비 메타 매핑**
+
+   - 내부 UI API로 자원 목록 조회 (`internal.ui.device-list-url`)
+   - `resourceId` ↔ `{ uuid: tcore_id, hostname: host }` 매핑
+
+3. **메트릭 매핑 관리**
+
+   - **metric-mapping.json** 기반
+     고정 3개 지표만 조회
+
+     - CPU 사용률 (`TOTAL_USERATE`)
+     - DISK 사용률 (`DISK_USERATE`)
+     - Memory 사용율 (`USERATE`)
+
+   - 각 `rscId` → `metricName` 매핑
+
+4. **데이터 정제 및 변환**
+
+   - 최근 5분(`window-minutes`) 구간의 최신 non-null 포인트만 사용
+   - `metricName` 접두부만 `name` 필드로 전송
+   - `fields` 맵: `metricName` 마지막 세그먼트 → 값
+   - `tags`: `{ host: hostname, tcore_id: uuid }` 만 포함
+
+5. **Kafka 전송**
+
+   - 토픽 `numeric`
+   - 기본 수집 주기: 5분 (`fixed-delay`)
+
+---
+
+## 🧭 전체 아키텍처 흐름
+
+```plaintext
+[스케줄러: 5분마다]
+        ↓
+1) 토큰 발급
+   GET {watchall.api.base-url}/api/token/get-token?accessKey={}&secretKey={}
+   → { "token": "…" }
+
+        ↓
+2) 장비 메타 조회
+   GET {internal.ui.device-list-url}
+   → [
+       { resourceId:1, uuid:"1044255", hostname:"tcore-master01" },
+       …
+     ]
+   → Map<resourceId, MappingDeviceInfo>
+
+        ↓
+3) 메트릭 매핑 로드
+   src/main/resources/config/metric-mapping.json
+   → [
+       { rscId:"TOTAL_USERATE",  metricName:"cpu.usage_perc" },
+       { rscId:"DISK_USERATE",   metricName:"disk.used_percent" },
+       { rscId:"USERATE",        metricName:"mem.used_percent" }
+     ]
+
+        ↓
+4) 성능 조회 API 호출
+   POST {watchall.api.base-url}/api/performance/get-device-operation
+   Body:
+   {
+     "rscInfoList":[
+       {objId:1,rscId:"TOTAL_USERATE",rsctypeId:"TOTAL",managetypeId:"SMS",rscKey:"_"},
+       …
+     ],
+     "isRaw":false,
+     "statType":"AVG",
+     "statTypeList":["AVG","MIN","MAX"],
+     "startDatetime":"2025-07-08 10:00:00",
+     "endDatetime":"2025-07-08 10:05:00"
+   }
+   → PerformanceResponse
+
+        ↓
+5) 데이터 정제 & 매핑
+   • 최신 non-null 포인트 추출
+   • name = metricName.split(".")[0]
+   • fields = { metricName.split(".")[1] : value }
+   • tags = { host: hostname, tcore_id: uuid }
+
+        ↓
+6) Kafka 전송
+   Topic: numeric
+   {
+     "name":   "disk",
+     "fields": { "used_percent": 35.66 },
+     "tags":   { "host":"tcore-master01","tcore_id":"1044255" },
+     "timestamp": 1751873125000
+   }
+
+        ↓
+7) downstream:
+   Kafka → Spark(DatapreProcessor-numeric) → UI
+```
+
+---
+
+## ⚙️ 환경 설정 (`application.properties`)
+
+```properties
+# ▶ 스케줄링
+collector.schedule.fixed-delay=300000        # 5분(밀리초)
+watchall.api.performance.window-minutes=5    # 조회 윈도우 5분
+
+# ▶ WatchAll OpenAPI
+watchall.api.base-url=http://{OpenAPIServerIp}:{Port}
+watchall.api.access-key=YOUR_ACCESS_KEY
+watchall.api.secret-key=YOUR_SECRET_KEY
+
+# ▶ 내부 UI API (장비 메타)
+internal.ui.device-list-url=http://{InternalUIServerIp}:{Port}/inventory/resources/logical-groups/resources
+
+# ▶ Kafka 설정
+kafka.bootstrap.servers=192.168.101.162:9092
+kafka.topic.name=numeric
+
+# ▶ 로깅
+logging.level.com.expressway.app.watchallcollector=INFO
+```
+
+---
+
+## 🗂️ metric-mapping.json 예시
+
+**위치:** `src/main/resources/config/metric-mapping.json`
+
+```json
+[
+  {
+    "rscId": "TOTAL_USERATE",
+    "metricName": "cpu.usage_perc"
+  },
+  {
+    "rscId": "DISK_USERATE",
+    "metricName": "disk.used_percent"
+  },
+  {
+    "rscId": "USERATE",
+    "metricName": "mem.used_percent"
+  }
+]
+```
+
+- `rscId`: WatchAll API 요청에 사용되는 메트릭 식별자
+- `metricName`: Kafka 메시지 변환 시 사용되는 이름
+
+---
+
+## 📁 프로젝트 디렉토리 구조
+
+```plaintext
+src/main/java/com/expressway/app/watchallcollector
+├── WatchallCollectorApplication.java
+├── api/
+│   └── WatchallApiClient.java
+├── config/
+│   ├── KafkaConfig.java
+│   ├── MetricConfig.java
+│   └── RestTemplateConfig.java
+├── dto/
+│   ├── TokenResponse.java
+│   ├── PerformanceResponse.java
+│   ├── MappingDeviceInfo.java
+│   └── MetricMapping.java
+├── kafka/
+│   └── MetricKafkaProducer.java
+├── scheduler/
+│   └── WatchallScheduler.java
+├── service/
+│   ├── ResourceMetadataService.java
+│   └── WatchallCollectorService.java
+└── resources/
+    ├── application.properties
+    └── config/metric-mapping.json
+```
+
+---
+
+## 🧾 Kafka 메시지 포맷
+
+```json
+{
+  "name": "disk",
+  "fields": { "used_percent": 35.66 },
+  "tags": { "host": "tcore-master01", "tcore_id": "1044255" },
+  "timestamp": 1751873125000
+}
+```
+
+---
+
+## 🔐 주요 API 경로
+
+| 기능           | HTTP 메소드 | 경로                                                        |
+| -------------- | ----------- | ----------------------------------------------------------- |
+| 토큰 발급      | GET         | `/api/token/get-token?accessKey={}&secretKey={}`            |
+| 성능 정보 조회 | POST        | `/api/performance/get-device-operation`                     |
+| 장비 메타 조회 | GET         | `internal.ui.device-list-url` (application.properties 참조) |
+
+---
+
+# 최종 파이프라인에서 호출하는 주요 API들의 **요청(Request)/응답(Response)** JSON 포맷 정리
+
+## 1) 토큰 발급 API
+
+**Endpoint**
+
+```
+GET /api/token/get-token?accessKey={accessKey}&secretKey={secretKey}
+```
+
+### 요청 파라미터
+
+| 이름      | 타입   | 설명               |
+| --------- | ------ | ------------------ |
+| accessKey | string | OpenAPI Access Key |
+| secretKey | string | OpenAPI Secret Key |
+
+### 예시 요청
+
+```
+GET http://api.example.com/api/token/get-token?accessKey=AKID123&secretKey=SK456
+```
+
+### 응답 JSON 스키마
+
+```jsonc
+{
+  "token": "string" // 신규 발급된 토큰 (유효기간 1일)
+}
+```
+
+### 예시 응답
+
+```json
+{
+  "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..."
+}
+```
+
+---
+
+## 2) 장비 메타 조회 API
+
+**Endpoint**
+
+```
+GET {internal.ui.device-list-url}
+```
+
+### 요청 헤더/쿼리
+
+- 별도 파라미터 없음
+
+### 응답 JSON 스키마
+
+```jsonc
+[
+  {
+    "name": "string", // WatchAll objId를 문자열로 담음 (예: "1")
+    "uuid": "string", // 내부 시스템 tcore_id
+    "hostName": "string" // 실제 호스트명 (Kafka 태그에 사용)
+  }
+  // …
+]
+```
+
+### 예시 응답
+
+```json
+[
+  { "resourceId": 1, "uuid": "1044255", "hostname": "tcore-master01" },
+  { "resourceId": 2, "uuid": "1044256", "hostname": "tcore-worker02" }
+]
+```
+
+---
+
+## 3) 성능 정보 조회 API
+
+**Endpoint**
+
+```
+POST /api/performance/get-device-operation
+```
+
+### 요청 헤더
+
+```http
+Content-Type: application/json
+OPENAPI-TOKEN: {token}
+```
+
+### 요청 바디(JSON 스키마)
+
+```jsonc
+{
+  "rscInfoList": [
+    {
+      "objId": 1, // Integer: objId
+      "rscId": "DISK_USERATE", // String: 조회할 메트릭 식별자
+      "rsctypeId": "DISK", // String: 메트릭 타입 (rscId 앞부분)
+      "managetypeId": "SMS", // String
+      "rscKey": "_" // String
+    }
+    // …복수개
+  ],
+  "isRaw": false, // Boolean
+  "statType": "AVG", // String
+  "statTypeList": ["AVG", "MIN", "MAX"], // [String]
+  "startDatetime": "2025-07-08 10:00:00", // String(‘yyyy-MM-dd HH:mm:ss’)
+  "endDatetime": "2025-07-08 10:05:00" // String
+}
+```
+
+### 예시 요청
+
+```json
+{
+  "rscInfoList": [
+    {
+      "objId": 1,
+      "rscId": "DISK_USERATE",
+      "rsctypeId": "DISK",
+      "managetypeId": "SMS",
+      "rscKey": "_"
+    }
+  ],
+  "isRaw": false,
+  "statType": "AVG",
+  "statTypeList": ["AVG", "MIN", "MAX"],
+  "startDatetime": "2025-07-08 10:00:00",
+  "endDatetime": "2025-07-08 10:05:00"
+}
+```
+
+### 응답 JSON 스키마
+
+```jsonc
+{
+  "performanceList": [
+    {
+      "name":      "string",   // 예: "_Total"
+      "rscInfo": {
+        "check_flag":          boolean,
+        "hashkeyId":           number|null,
+        "hashkeyIdString":     string,
+        "objId":               number,
+        "objName":             string,
+        "managetypeId":        string,
+        "managetypeName":      string,
+        "rsctypeId":           string,
+        "rsctypeName":         string,
+        "rscId":               string,
+        "rscName":             string,
+        "rscKey":              string,
+        "rscKeyName":          string,
+        "rscUnit":             string,
+        "customRsctypeFlag":   string,
+        "hashString":          string,
+        "key":                 string,
+        "subKey":              string
+      },
+      "statType":  string,           // "AVG"
+      "hashkeyId": number|null,
+      "data": [
+        [ number, number|null ],     // [ timestamp(ms), 값 ]
+        // …
+      ]
+    }
+    // …
+  ]
+}
+```
+
+### 예시 응답
+
+```json
+{
+  "performanceList": [
+    {
+      "name": "_Total",
+      "rscInfo": {
+        "check_flag": false,
+        "hashkeyId": null,
+        "hashkeyIdString": "",
+        "objId": 1,
+        "objName": "tcore-master01",
+        "managetypeId": "SMS",
+        "managetypeName": "서버",
+        "rsctypeId": "DISK",
+        "rsctypeName": "디스크",
+        "rscId": "DISK_USERATE",
+        "rscName": "디스크 사용률",
+        "rscKey": "_",
+        "rscKeyName": "_Total",
+        "rscUnit": "%",
+        "customRsctypeFlag": "N",
+        "hashString": "1.SMS.DISK.DISK_USERATE._",
+        "key": "",
+        "subKey": ""
+      },
+      "statType": "AVG",
+      "hashkeyId": null,
+      "data": [
+        [1699310400000, null],
+        [1699310700000, 42.5]
+      ]
+    }
+  ]
+}
+```
+
+---
+
+## 4) Kafka 메시지 포맷
+
+- **전송 시점에 조합되는 최종 JSON**
+
+```jsonc
+{
+  "name": "disk",
+  "fields": {
+    "used_percent": 42.5 // last data point 값
+  },
+  "tags": {
+    "host": "tcore-master01", // MappingDeviceInfo.hostName
+    "tcore_id": "1044255" // MappingDeviceInfo.uuid
+  },
+  "timestamp": 1699310700000 // last data point timestamp
+}
+```
+
+---
