@@ -46,9 +46,16 @@ public class WatchallCollectorService {
 
     /** 고정 조회 대상 rscId 목록 */
     private static final List<String> FIXED_RSC_IDS = List.of(
-        "TOTAL_USERATE",  // CPU 사용률
-        "DISK_USERATE",   // DISK 사용률
-        "USERATE"         // Memory 사용율
+        "TOTAL_USERATE",           // CPU 사용률
+        "DISK_USERATE",            // DISK 사용률
+        "USERATE",                 // Memory 사용율
+        "NET_BYTES_SENT_SEC",      // 초당 송신 Network bytes 량
+        "NET_BYTES_RECV_SEC",      // 초당 수신 Network bytes 량
+        "APACHE_AVG_RESP_TIME",    // 평균응답시간
+        "APACHE_TOTAL_ACCESSES_SEC", // 수행건수
+        "MYSQL_SLOW_QUERIES_DELTA", // Slow Query 수
+        "MYSQL_CONNECTIONS_DELTA",  // Connection 수
+        "MYSQL_RESPONSE_TIME"       // 응답 시간
     );
 
     /**
@@ -88,10 +95,17 @@ public class WatchallCollectorService {
                 // "TOTAL_USERATE" → "TOTAL" 은 아닐 수 있으니, JSON에 rsctypeId 칼럼 추가 관리도 가능합니다.
                 // 여기서는 요구된 대로 수동 하드코딩해도 무방합니다:
                 info.put("rsctypeId",     switch (m.getRscId()) {
-                    case "TOTAL_USERATE"  -> "CPU";
-                    case "DISK_USERATE"   -> "DISK";
-                    case "USERATE"        -> "MEM_PHY";
-                    default               -> m.getRscId().split("_")[0];
+                    case "TOTAL_USERATE"           -> "CPU";
+                    case "DISK_USERATE"            -> "DISK";
+                    case "USERATE"                 -> "MEM_PHY";
+                    case "NET_BYTES_SENT_SEC"      -> "NET";
+                    case "NET_BYTES_RECV_SEC"      -> "NET";
+                    case "APACHE_AVG_RESP_TIME"    -> "APACHE";
+                    case "APACHE_TOTAL_ACCESSES_SEC" -> "APACHE";
+                    case "MYSQL_SLOW_QUERIES_DELTA" -> "MYSQL";
+                    case "MYSQL_CONNECTIONS_DELTA"  -> "MYSQL";
+                    case "MYSQL_RESPONSE_TIME"      -> "MYSQL";
+                    default                        -> m.getRscId().split("_")[0];
                 });
                 info.put("managetypeId",  "SMS");
                 info.put("rscKey",        "_");

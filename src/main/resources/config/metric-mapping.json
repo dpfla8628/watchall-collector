@@ -10,5 +10,33 @@
   {
     "rscId": "USERATE",
     "metricName": "mem.used_percent"
+  },
+  {
+    "rscId": "NET_BYTES_SENT_SEC",
+    "metricName": "net.bytes_sent_sec"
+  },
+  {
+    "rscId": "NET_BYTES_RECV_SEC",
+    "metricName": "net.bytes_recv_sec"
+  },
+  {
+    "rscId": "APACHE_AVG_RESP_TIME",
+    "metricName": "apache.avg_resp_time"
+  },
+  {
+    "rscId": "APACHE_TOTAL_ACCESSES_SEC",
+    "metricName": "apache.TotalAccesses_sec"
+  },
+  {
+    "rscId": "MYSQL_SLOW_QUERIES_DELTA",
+    "metricName": "mysql.slow_queries_delta"
+  },
+  {
+    "rscId": "MYSQL_CONNECTIONS_DELTA",
+    "metricName": "mysql.connections_delta"
+  },
+  {
+    "rscId": "MYSQL_RESPONSE_TIME",
+    "metricName": "mysql.response_time"
   }
 ]
