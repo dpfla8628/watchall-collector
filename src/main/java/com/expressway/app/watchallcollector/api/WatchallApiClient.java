@@ -148,7 +148,7 @@ public class WatchallApiClient {
 
             List<List<Object>> dataPoints = Arrays.asList(
                 Arrays.asList(now - 60_000, null),
-                Arrays.asList(now,42.5)
+                Arrays.asList(now, 0.0)
                 );
 
             item.setData(dataPoints);
