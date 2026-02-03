@@ -18,7 +18,7 @@
 	acks = -1
 	auto.include.jmx.reporter = true
 	batch.size = 16384
-	bootstrap.servers = [192.168.101.162:9092]
+	bootstrap.servers = [kafka-broker.example.com:9092]
 	buffer.memory = 33554432
 	client.dns.lookup = use_all_dns_ips
 	client.id = watchall-collector-producer-1
@@ -151,7 +151,7 @@
 	acks = -1
 	auto.include.jmx.reporter = true
 	batch.size = 16384
-	bootstrap.servers = [192.168.101.162:9092]
+	bootstrap.servers = [kafka-broker.example.com:9092]
 	buffer.memory = 33554432
 	client.dns.lookup = use_all_dns_ips
 	client.id = watchall-collector-producer-1
@@ -281,7 +281,7 @@
 	acks = -1
 	auto.include.jmx.reporter = true
 	batch.size = 16384
-	bootstrap.servers = [192.168.101.162:9092]
+	bootstrap.servers = [kafka-broker.example.com:9092]
 	buffer.memory = 33554432
 	client.dns.lookup = use_all_dns_ips
 	client.id = watchall-collector-producer-1
@@ -403,7 +403,7 @@
 	acks = -1
 	auto.include.jmx.reporter = true
 	batch.size = 16384
-	bootstrap.servers = [192.168.101.162:9092]
+	bootstrap.servers = [kafka-broker.example.com:9092]
 	buffer.memory = 33554432
 	client.dns.lookup = use_all_dns_ips
 	client.id = watchall-collector-producer-1
@@ -708,7 +708,7 @@ Unconditional classes:
 	acks = -1
 	auto.include.jmx.reporter = true
 	batch.size = 16384
-	bootstrap.servers = [192.168.101.162:9092]
+	bootstrap.servers = [kafka-broker.example.com:9092]
 	buffer.memory = 33554432
 	client.dns.lookup = use_all_dns_ips
 	client.id = watchall-collector-producer-1
@@ -830,7 +830,7 @@ Unconditional classes:
 	acks = -1
 	auto.include.jmx.reporter = true
 	batch.size = 16384
-	bootstrap.servers = [192.168.101.162:9092]
+	bootstrap.servers = [kafka-broker.example.com:9092]
 	buffer.memory = 33554432
 	client.dns.lookup = use_all_dns_ips
 	client.id = watchall-collector-producer-1
@@ -952,7 +952,7 @@ Unconditional classes:
 	acks = -1
 	auto.include.jmx.reporter = true
 	batch.size = 16384
-	bootstrap.servers = [192.168.101.162:9092]
+	bootstrap.servers = [kafka-broker.example.com:9092]
 	buffer.memory = 33554432
 	client.dns.lookup = use_all_dns_ips
 	client.id = watchall-collector-producer-1
@@ -1074,7 +1074,7 @@ Unconditional classes:
 	acks = -1
 	auto.include.jmx.reporter = true
 	batch.size = 16384
-	bootstrap.servers = [192.168.101.162:9092]
+	bootstrap.servers = [kafka-broker.example.com:9092]
 	buffer.memory = 33554432
 	client.dns.lookup = use_all_dns_ips
 	client.id = watchall-collector-producer-1
@@ -1246,8 +1246,8 @@ Unconditional classes:
 2025-07-09 11:32:39 [scheduling-1] INFO  c.e.a.w.scheduler.WatchallScheduler - [Scheduler] Starting data collection cycle
 2025-07-09 11:32:39 [scheduling-1] INFO  c.e.a.w.s.WatchallCollectorService - === 수집 시작 ===
 2025-07-09 11:32:39 [scheduling-1] INFO  c.e.a.w.api.WatchallApiClient - [TEST MODE] 스킵: 토큰 발급
-2025-07-09 11:32:44 [scheduling-1] ERROR c.e.a.w.s.ResourceMetadataServiceImpl - [ResourceMetadata] HTTP 호출 실패: http://192.168.101.162:8080/inventory/resources/logical-groups/resources?filters=&groupId=0&viewMode=all
-org.springframework.web.client.ResourceAccessException: I/O error on GET request for "http://192.168.101.162:8080/inventory/resources/logical-groups/resources": Connect timed out
+2025-07-09 11:32:44 [scheduling-1] ERROR c.e.a.w.s.ResourceMetadataServiceImpl - [ResourceMetadata] HTTP 호출 실패: https://internal-ui.example.com:8080/inventory/resources/logical-groups/resources?filters=&groupId=0&viewMode=all
+org.springframework.web.client.ResourceAccessException: I/O error on GET request for "https://internal-ui.example.com:8080/inventory/resources/logical-groups/resources": Connect timed out
 	at org.springframework.web.client.RestTemplate.createResourceAccessException(RestTemplate.java:926)
 	at org.springframework.web.client.RestTemplate.doExecute(RestTemplate.java:906)
 	at org.springframework.web.client.RestTemplate.execute(RestTemplate.java:801)

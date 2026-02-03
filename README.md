@@ -7,6 +7,23 @@
 
 ---
 
+## 🧩 프로젝트 개요
+
+이 프로젝트는 **WatchAll OpenAPI**와 **내부 UI 장비 메타 API**를 결합해,
+장비별 성능 지표를 표준화된 Kafka 메시지로 내보냅니다. 처음 보는 개발자는 아래 흐름만 이해해도
+전체 구조를 빠르게 파악할 수 있습니다.
+
+- **입력**: WatchAll OpenAPI(토큰 발급/성능 조회), 내부 UI API(장비 메타)
+- **처리**: 고정 메트릭 목록에 대해 `rscInfoList` 구성 → 최근 `window-minutes` 구간의 **마지막 non-null** 값만 사용
+- **출력**: Kafka 토픽 `numeric` (Spark `DatapreProcessor-numeric`가 소비)
+- **실행 방식**: Spring Scheduler `fixed-delay` (기본 5분)
+- **테스트 모드**: `watchall.api.test-mode=true`면 외부 HTTP 호출 대신 예시 데이터로 동작
+
+설정은 `src/main/resources/application.properties`, 메트릭 매핑은
+`src/main/resources/config/metric-mapping.json`에서 관리합니다.
+
+---
+
 ## 📌 주요 기능
 
 1. **WatchAll OpenAPI 기반 성능 조회**
@@ -17,16 +34,19 @@
 2. **장비 메타 매핑**
 
    - 내부 UI API로 자원 목록 조회 (`internal.ui.device-list-url`)
-   - `resourceId` ↔ `{ uuid: tcore_id, hostname: host }` 매핑
+   - `resourceId` ↔ `{ uuid, hostName }` 매핑
 
 3. **메트릭 매핑 관리**
 
    - **metric-mapping.json** 기반
-     고정 3개 지표만 조회
+     고정 메트릭 목록만 조회
 
      - CPU 사용률 (`TOTAL_USERATE`)
      - DISK 사용률 (`DISK_USERATE`)
      - Memory 사용율 (`USERATE`)
+     - Network 송신/수신 (`NET_BYTES_SENT_SEC`, `NET_BYTES_RECV_SEC`)
+     - Apache 지표 (`APACHE_AVG_RESP_TIME`, `APACHE_TOTAL_ACCESSES_SEC`)
+     - MySQL 지표 (`MYSQL_SLOW_QUERIES_DELTA`, `MYSQL_CONNECTIONS_DELTA`, `MYSQL_RESPONSE_TIME`)
 
    - 각 `rscId` → `metricName` 매핑
 
@@ -35,7 +55,7 @@
    - 최근 5분(`window-minutes`) 구간의 최신 non-null 포인트만 사용
    - `metricName` 접두부만 `name` 필드로 전송
    - `fields` 맵: `metricName` 마지막 세그먼트 → 값
-   - `tags`: `{ host: hostname, tcore_id: uuid }` 만 포함
+   - `tags`: `{ host: hostName, device_id: resourceId }` 만 포함
 
 5. **Kafka 전송**
 
@@ -57,7 +77,7 @@
 2) 장비 메타 조회
    GET {internal.ui.device-list-url}
    → [
-       { resourceId:1, uuid:"1044255", hostname:"tcore-master01" },
+       { resourceId:1, uuid:"dev-0001", hostName:"example-host-01" },
        …
      ]
    → Map<resourceId, MappingDeviceInfo>
@@ -68,7 +88,10 @@
    → [
        { rscId:"TOTAL_USERATE",  metricName:"cpu.usage_perc" },
        { rscId:"DISK_USERATE",   metricName:"disk.used_percent" },
-       { rscId:"USERATE",        metricName:"mem.used_percent" }
+       { rscId:"USERATE",        metricName:"mem.used_percent" },
+       { rscId:"NET_BYTES_SENT_SEC", metricName:"net.bytes_sent_sec" },
+       { rscId:"APACHE_AVG_RESP_TIME", metricName:"apache.avg_resp_time" },
+       …
      ]
 
         ↓
@@ -93,7 +116,7 @@
    • 최신 non-null 포인트 추출
    • name = metricName.split(".")[0]
    • fields = { metricName.split(".")[1] : value }
-   • tags = { host: hostname, tcore_id: uuid }
+   • tags = { host: hostName, device_id: resourceId }
 
         ↓
 6) Kafka 전송
@@ -101,7 +124,7 @@
    {
      "name":   "disk",
      "fields": { "used_percent": 35.66 },
-     "tags":   { "host":"tcore-master01","tcore_id":"1044255" },
+     "tags":   { "host":"example-host-01","device_id":"1" },
      "timestamp": 1751873125000
    }
 
@@ -120,19 +143,22 @@ collector.schedule.fixed-delay=300000        # 5분(밀리초)
 watchall.api.performance.window-minutes=5    # 조회 윈도우 5분
 
 # ▶ WatchAll OpenAPI
-watchall.api.base-url=http://{OpenAPIServerIp}:{Port}
-watchall.api.access-key=YOUR_ACCESS_KEY
-watchall.api.secret-key=YOUR_SECRET_KEY
+watchall.api.base-url=https://watchall.example.com
+watchall.api.access-key=EXAMPLE_ACCESS_KEY
+watchall.api.secret-key=EXAMPLE_SECRET_KEY
 
 # ▶ 내부 UI API (장비 메타)
-internal.ui.device-list-url=http://{InternalUIServerIp}:{Port}/inventory/resources/logical-groups/resources
+internal.ui.device-list-url=https://internal-ui.example.com:8080/inventory/resources/logical-groups/resources
 
 # ▶ Kafka 설정
-kafka.bootstrap.servers=192.168.101.162:9092
+kafka.bootstrap.servers=kafka-broker.example.com:9092
 kafka.topic.name=numeric
 
 # ▶ 로깅
 logging.level.com.expressway.app.watchallcollector=INFO
+
+# ▶ 테스트 모드 (외부 HTTP 호출 대신 예시 데이터 사용)
+watchall.api.test-mode=true
 ```
 
 ---
@@ -154,6 +180,34 @@ logging.level.com.expressway.app.watchallcollector=INFO
   {
     "rscId": "USERATE",
     "metricName": "mem.used_percent"
+  },
+  {
+    "rscId": "NET_BYTES_SENT_SEC",
+    "metricName": "net.bytes_sent_sec"
+  },
+  {
+    "rscId": "NET_BYTES_RECV_SEC",
+    "metricName": "net.bytes_recv_sec"
+  },
+  {
+    "rscId": "APACHE_AVG_RESP_TIME",
+    "metricName": "apache.avg_resp_time"
+  },
+  {
+    "rscId": "APACHE_TOTAL_ACCESSES_SEC",
+    "metricName": "apache.TotalAccesses_sec"
+  },
+  {
+    "rscId": "MYSQL_SLOW_QUERIES_DELTA",
+    "metricName": "mysql.slow_queries_delta"
+  },
+  {
+    "rscId": "MYSQL_CONNECTIONS_DELTA",
+    "metricName": "mysql.connections_delta"
+  },
+  {
+    "rscId": "MYSQL_RESPONSE_TIME",
+    "metricName": "mysql.response_time"
   }
 ]
 ```
@@ -199,7 +253,7 @@ src/main/java/com/expressway/app/watchallcollector
 {
   "name": "disk",
   "fields": { "used_percent": 35.66 },
-  "tags": { "host": "tcore-master01", "tcore_id": "1044255" },
+  "tags": { "host": "example-host-01", "device_id": "1" },
   "timestamp": 1751873125000
 }
 ```
@@ -236,7 +290,7 @@ GET /api/token/get-token?accessKey={accessKey}&secretKey={secretKey}
 ### 예시 요청
 
 ```
-GET http://api.example.com/api/token/get-token?accessKey=AKID123&secretKey=SK456
+GET https://watchall.example.com/api/token/get-token?accessKey=EXAMPLE_ACCESS_KEY&secretKey=EXAMPLE_SECRET_KEY
 ```
 
 ### 응답 JSON 스키마
@@ -251,7 +305,7 @@ GET http://api.example.com/api/token/get-token?accessKey=AKID123&secretKey=SK456
 
 ```json
 {
-  "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..."
+  "token": "EXAMPLE_TOKEN"
 }
 ```
 
@@ -274,8 +328,8 @@ GET {internal.ui.device-list-url}
 ```jsonc
 [
   {
-    "name": "string", // WatchAll objId를 문자열로 담음 (예: "1")
-    "uuid": "string", // 내부 시스템 tcore_id
+    "resourceId": 1, // WatchAll objId
+    "uuid": "string", // 내부 시스템 device_id
     "hostName": "string" // 실제 호스트명 (Kafka 태그에 사용)
   }
   // …
@@ -286,8 +340,8 @@ GET {internal.ui.device-list-url}
 
 ```json
 [
-  { "resourceId": 1, "uuid": "1044255", "hostname": "tcore-master01" },
-  { "resourceId": 2, "uuid": "1044256", "hostname": "tcore-worker02" }
+  { "resourceId": 1, "uuid": "dev-0001", "hostName": "example-host-01" },
+  { "resourceId": 2, "uuid": "dev-0002", "hostName": "example-host-02" }
 ]
 ```
 
@@ -402,7 +456,7 @@ OPENAPI-TOKEN: {token}
         "hashkeyId": null,
         "hashkeyIdString": "",
         "objId": 1,
-        "objName": "tcore-master01",
+        "objName": "example-host-01",
         "managetypeId": "SMS",
         "managetypeName": "서버",
         "rsctypeId": "DISK",
@@ -441,8 +495,8 @@ OPENAPI-TOKEN: {token}
     "used_percent": 42.5 // last data point 값
   },
   "tags": {
-    "host": "tcore-master01", // MappingDeviceInfo.hostName
-    "tcore_id": "1044255" // MappingDeviceInfo.uuid
+    "host": "example-host-01", // MappingDeviceInfo.hostName
+    "device_id": "1" // MappingDeviceInfo.resourceId
   },
   "timestamp": 1699310700000 // last data point timestamp
 }

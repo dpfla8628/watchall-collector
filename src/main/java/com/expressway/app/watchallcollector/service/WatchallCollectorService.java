@@ -158,11 +158,11 @@ public class WatchallCollectorService {
                     String fieldKey = metricName.substring(metricName.lastIndexOf('.') + 1);
                     Map<String,Object> fields = Map.of(fieldKey, val);
 
-                    // d) tags 구성: hostName, tcore_id
+                    // d) tags 구성: hostName, device_id
                     MappingDeviceInfo meta = metaMap.get(item.getRscInfo().getObjId());
                     Map<String,String> tags = Map.of(
                         "host",     meta.getHostName(),
-                        "tcore_id", meta.getResourceId().toString()
+                        "device_id", meta.getResourceId().toString()
                     );
 
                     // e) Kafka 전송
